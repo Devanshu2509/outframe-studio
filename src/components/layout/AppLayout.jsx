@@ -159,7 +159,7 @@ export default function AppLayout({ children }) {
       </aside>
 
       <button
-        className="theme-animate cursor-pointer fixed right-[30px] top-[30px] z-[60] grid h-[50px] w-[50px] place-items-center text-[var(--color-fg)] max-[640px]:right-[16px] max-[640px]:top-[16px] max-[640px]:h-[46px] max-[640px]:w-[46px]"
+        className="theme-animate cursor-pointer fixed mt-12 right-[30px] top-[30px] z-[60] grid h-[50px] w-[50px] place-items-center text-[var(--color-fg)] max-[640px]:right-[16px] max-[640px]:top-[16px] max-[640px]:h-[46px] max-[640px]:w-[46px]"
         onClick={toggleTheme}
         aria-label="Toggle theme"
       >

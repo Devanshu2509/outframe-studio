@@ -2,12 +2,18 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import HeroScene from '../three/HeroScene'
 
-const words = ['SYSTEMS', 'SOLUTIONS', 'WEBSITES', 'APPS']
+
+const words = [
+  { text: 'SYSTEMS', scale: 1 },
+  { text: 'SOLUTIONS', scale: 1 },
+  { text: 'WEBSITES', scale: 1 },
+  { text: 'APPS', scale: 0.85 },
+]
 const SIDE_BLEED = 24
 
 function HeroBlob() {
   return (
-    <div className="hero-canvas absolute inset-0 z-0 pointer-events-none">
+    <div className="hero-canvas pointer-events-none absolute inset-0 z-0">
       <div className="absolute right-[-10%] top-[-10%] h-[120%] w-[52%] opacity-[0.96] max-[900px]:right-[-18%] max-[900px]:top-[-4%] max-[900px]:h-[108%] max-[900px]:w-[68%]">
         <HeroScene />
       </div>
@@ -29,20 +35,17 @@ function HeroBlob() {
 }
 
 export default function Hero() {
-  // Heading intro animation refs
   const headingGroupRef = useRef(null)
   const headingOverlayRef = useRef(null)
   const introLineRef = useRef(null)
   const subTagRef = useRef(null)
 
-  // Infinite word loop animation refs
   const containerRef = useRef(null)
   const textGroupRef = useRef(null)
   const textSpanRef = useRef(null)
   const overlayRef = useRef(null)
   const measureRef = useRef(null)
-  
-  // Mouse scroll indicator refs
+
   const mouseIconRef = useRef(null)
   const scrollIndicatorRef = useRef(null)
 
@@ -55,7 +58,6 @@ export default function Hero() {
     const mouseIcon = mouseIconRef.current
     const scrollIndicator = scrollIndicatorRef.current
 
-    // Heading elements
     const headingGroup = headingGroupRef.current
     const headingOverlay = headingOverlayRef.current
     const introLine = introLineRef.current
@@ -64,16 +66,18 @@ export default function Hero() {
     if (!container || !textGroup || !textSpan || !overlay || !measure) return
 
     // Pre-measure loop words
-    const widths = words.map(word => {
-      measure.textContent = word
+    const widths = words.map(wordObj => {
+      measure.textContent = wordObj.text
+      // Add extra padding to measurement so text never gets squeezed
       return Math.ceil(measure.getBoundingClientRect().width) + SIDE_BLEED * 2
     })
 
     // Initialize Infinite word states
     gsap.set(container, { width: widths[0] })
     gsap.set(overlay, { width: widths[0], scaleX: 0, transformOrigin: 'left center' })
-    gsap.set(textGroup, { opacity: 0 }) // Set to 0 initially so it reveals after heading intro
-    textSpan.textContent = words[0]
+    gsap.set(textGroup, { opacity: 0 })
+    textSpan.textContent = words[0].text
+    gsap.set(textSpan, { scale: words[0].scale, transformOrigin: 'left center' })
 
     // Initialize Intro heading states
     gsap.set(headingOverlay, { scaleX: 0, transformOrigin: 'left center' })
@@ -82,99 +86,50 @@ export default function Hero() {
     if (subTag) gsap.set(subTag, { opacity: 0, y: -10 })
     if (mouseIcon) gsap.set(mouseIcon, { opacity: 0 })
 
-    // Create unique intro timeline
     const introTl = gsap.timeline()
 
     introTl
-      // A small grace delay for page rendering setup
       .to({}, { duration: 0.2 })
-      // Smoothly fade up subtag text
       .to(subTag, { opacity: 0.7, y: 0, duration: 0.5, ease: 'power2.out' })
-      // 1. Heading overlay block slides IN cleanly
-      .to(headingOverlay, {
-        scaleX: 1,
-        duration: 0.6,
-        ease: 'power2.inOut',
-      }, '-=0.2')
-      // 2. Turn heading text visible behind block coverage
+      .to(headingOverlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, '-=0.2')
       .set(headingGroup, { opacity: 1 })
-      // 3. Heading overlay slides OUT to the right revealing OUTFRAME
       .set(headingOverlay, { transformOrigin: 'right center' })
-      .to(headingOverlay, {
-        scaleX: 0,
-        duration: 0.68,
-        ease: 'power3.out',
-      })
-      // 4. Draw out the geometric horizontal line divider smoothly
-      .to(introLine, {
-        scaleX: 1,
-        duration: 0.8,
-        ease: 'power3.out',
-      }, '-=0.4')
-      // 5. Fire up the first word's reveal block
+      .to(headingOverlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' })
+      .to(introLine, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4')
       .set(overlay, { transformOrigin: 'left center' })
-      .to(overlay, {
-        scaleX: 1,
-        duration: 0.6,
-        ease: 'power2.inOut',
-      }, '-=0.5')
+      .to(overlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, '-=0.5')
       .set(textGroup, { opacity: 1 })
       .set(overlay, { transformOrigin: 'right center' })
-      .to(overlay, {
-        scaleX: 0,
-        duration: 0.68,
-        ease: 'power3.out',
-      })
-      // 6. Fade mouse indicator in gracefully at the bottom
-      .to(mouseIcon, {
-        opacity: 0.8,
-        duration: 0.5,
-        ease: 'power2.out'
-      }, '-=0.2')
+      .to(overlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' })
+      .to(mouseIcon, { opacity: 0.8, duration: 0.5, ease: 'power2.out' }, '-=0.2')
 
     // --- INFINITE TEXT REVEAL LOOP ---
     const masterTl = gsap.timeline({ repeat: -1 })
 
-    words.forEach((currentWord, index) => {
+    words.forEach((currentWordObj, index) => {
       const nextIndex = (index + 1) % words.length
       const nextWidth = widths[nextIndex]
-      const nextWord = words[nextIndex]
+      const nextWord = words[nextIndex].text
+      const nextScale = words[nextIndex].scale
 
       masterTl
         .to({}, { duration: 2.2 })
-        .to(textGroup, {
-          opacity: 0,
-          duration: 0.2,
-          ease: 'power2.out',
-        })
+        .to(textGroup, { opacity: 0, duration: 0.2, ease: 'power2.out' })
         .add(() => {
           gsap.set([container, overlay], { width: nextWidth })
           textSpan.textContent = nextWord
+          gsap.set(textSpan, { scale: nextScale })
         })
         .set(overlay, { transformOrigin: 'left center' })
-        .to(overlay, {
-          scaleX: 1,
-          duration: 0.6,
-          ease: 'power2.inOut',
-        })
-        .add(() => {
-          gsap.set(textGroup, { opacity: 1 })
-        })
+        .to(overlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' })
+        .add(() => { gsap.set(textGroup, { opacity: 1 }) })
         .set(overlay, { transformOrigin: 'right center' })
-        .to(overlay, {
-          scaleX: 0,
-          duration: 0.68,
-          ease: 'power3.out',
-        })
+        .to(overlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' })
     })
 
-    // Pause infinite loop until intro timeline completes cleanly
     masterTl.pause()
-    introTl.eventCallback('onComplete', () => {
-      masterTl.play()
-    })
+    introTl.eventCallback('onComplete', () => masterTl.play())
 
-    // --- MOUSE WHEEL SCROLL ANIMATION ---
     let wheelTl
     if (scrollIndicator) {
       wheelTl = gsap.timeline({ repeat: -1 })
@@ -186,7 +141,6 @@ export default function Hero() {
         .to({}, { duration: 0.3 })
     }
 
-    // --- SCROLL HANDLING TO FADE OUT MOUSE ICON ---
     const handleScroll = () => {
       if (!mouseIcon || introTl.isActive()) return
       const scrollY = window.scrollY
@@ -223,8 +177,6 @@ export default function Hero() {
           </span>
 
           <div className="mt-3 flex items-center gap-[clamp(1.4rem,2.2vw,1.95rem)]">
-            
-            {/* Main Heading Envelope with matching Reveal Overlay Block */}
             <div className="relative inline-flex items-center overflow-hidden">
               <div 
                 ref={headingOverlayRef}
@@ -240,35 +192,38 @@ export default function Hero() {
 
             <div 
               ref={introLineRef}
-              className="theme-animate h-px w-[clamp(11rem,17vw,16rem)] translate-y-2.75 bg-(--color-line) max-[640px]:hidden will-change-transform" 
+              className="theme-animate h-px w-[clamp(11rem,17vw,16rem)] translate-y-2.75 bg-[var(--color-line)] max-[640px]:hidden will-change-transform" 
             />
           </div>
 
           <div className="mt-[-0.1rem]">
             <div 
               ref={containerRef} 
-              className="relative inline-flex items-center gap-3 px-6 min-h-[clamp(5.6rem,7vw,7.4rem)] overflow-hidden will-change-[width]"
+              // INCREASED container min-height and added explicit vertical padding (py-[0.18em])
+              className="relative inline-flex items-center gap-3 px-6 py-[0.18em] min-h-[clamp(6.2rem,8.4vw,8.6rem)] overflow-hidden will-change-[width] max-[900px]:min-h-[clamp(4.2rem,9vw,6.2rem)]"
             >
               <div
                 ref={overlayRef}
                 className="pointer-events-none absolute inset-y-0 left-0 z-[3] bg-[var(--color-accent)] will-change-transform"
               />
 
-              <div ref={textGroupRef} className="relative z-[2] flex items-center gap-3 will-change-opacity">
-                <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[1] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.05em]">
+              <div ref={textGroupRef} className="relative z-[2] flex items-center gap-3 overflow-visible will-change-opacity">
+                <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[1.08] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.05em]">
                   +
                 </div>
 
                 <span 
                   ref={textSpanRef} 
-                  className="theme-animate whitespace-nowrap font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.02] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
+                  // INCREASED line height to 1.12 and added bottom padding (pb-[0.12em]) to fix cropping
+                  className="theme-animate block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
                 />
               </div>
             </div>
 
             <span
               ref={measureRef}
-              className="pointer-events-none absolute left-0 top-0 whitespace-nowrap font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.02] tracking-[-0.035em] opacity-0 invisible"
+              // MUST match visible styling
+              className="pointer-events-none absolute left-0 top-0 block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] opacity-0 invisible"
               aria-hidden="true"
             />
           </div>

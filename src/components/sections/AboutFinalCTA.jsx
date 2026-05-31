@@ -4,13 +4,13 @@ export default function AboutFinalCTA() {
   return (
     <section className="theme-animate relative overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)]">
       <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)] py-24 md:py-32">
-        <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-10 md:pt-14">
+        <div className=" pt-10 md:pt-14">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
             <div className="md:col-span-8">
               <div className="mb-6 flex items-center gap-4">
                 <div className="theme-animate relative hidden md:block">
                   <div className="h-px w-20 bg-[var(--color-accent)]" />
-                  <div className="absolute left-0 top-[6px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                  <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
                 </div>
 
                 <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">

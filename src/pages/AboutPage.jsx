@@ -142,7 +142,7 @@ export default function AboutPage() {
             <div data-hero-item className="mb-6 flex items-center gap-4">
               <div className="theme-animate relative hidden md:block">
                 <div className="h-px w-20 bg-[var(--color-accent)]" />
-                <div className="absolute left-0 top-[6px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
               </div>
 
               <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
@@ -216,7 +216,7 @@ export default function AboutPage() {
 
           <div
             ref={manifestoRef}
-            className="md:col-span-7 grid grid-cols-1 gap-0 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-8"
+            className="md:col-span-7 grid grid-cols-1 gap-0 pt-8"
           >
             <div data-manifesto-item className="grid grid-cols-1 gap-5 py-6 md:grid-cols-12 md:gap-8">
               <div className="md:col-span-3">
@@ -262,7 +262,8 @@ export default function AboutPage() {
         <section className="grid grid-cols-1 gap-10 pb-24 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8 relative">
             <div className="mb-4 flex items-center gap-4">
-              <div className="h-px w-12 bg-[var(--color-accent)]" />
+              <div className="h-px w-20 bg-[var(--color-accent)]" />
+              <div className="absolute left-0 top-[8px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
               <span className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
                 Beyond the frame, beyond the code
               </span>
@@ -283,7 +284,7 @@ export default function AboutPage() {
           </div>
 
           <div className="md:col-span-4 md:pl-6">
-            <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6">
+            <div className="pt-6">
               <p className="m-0 max-w-[20rem] font-sans text-[clamp(0.96rem,1vw,1rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
                 Every detail is shaped to carry brand meaning through layout, interaction, and performance.
               </p>

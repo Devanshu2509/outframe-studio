@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const gridLayout = [
-  [1, null, 2, null],
+  [1, null,null , 2],
   [null, 3, null, null],
   [4, null, null, 5],
   [null, 6, 7, null],
@@ -152,7 +152,7 @@ export default function TeamSection() {
         <div className="flex items-center gap-4">
           <div className="relative hidden md:block">
             <div className="h-px w-20 bg-[var(--color-accent)]" />
-            <div className="absolute left-0 top-[6px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+            <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
           </div>
 
           <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
@@ -166,9 +166,9 @@ export default function TeamSection() {
           <span className="text-[var(--color-accent)]">Behind</span>
         </h2>
 
-        <p className="max-w-[34rem] text-[clamp(0.9rem,0.95vw,1rem)] font-medium uppercase tracking-[0.04em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
+        {/* <p className="max-w-[34rem] text-[clamp(0.9rem,0.95vw,1rem)] font-medium uppercase tracking-[0.04em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
           The team shaping brand systems, digital products, and immersive web experiences.
-        </p>
+        </p> */}
       </div>
 
       <div className="relative z-[1] [perspective:1200px] [transform-style:preserve-3d]">
@@ -202,9 +202,10 @@ export default function TeamSection() {
                       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.04),transparent_34%,transparent_58%,rgba(0,0,0,0.76))]" />
 
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] p-4 md:p-5">
-                        <div className="mb-2 h-px w-10 bg-[color:color-mix(in_srgb,var(--color-accent)_82%,transparent)]" />
+                        <div className="theme-animate h-px w-14 bg-[var(--color-accent)]" />
+                        <div className="absolute  h-[7px] w-8 bg-[var(--color-accent)] [clip-path:polygon(0_0px,100%_-1px,calc(100%_-_6px)_100%,6px_100%)]" />
 
-                        <h3 className="m-0 font-display text-[clamp(1rem,1.25vw,1.4rem)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white">
+                        <h3 className="pl-8 m-0 mt-2 font-display text-[clamp(1rem,1.25vw,1.4rem)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white">
                           {member.name}
                         </h3>
 

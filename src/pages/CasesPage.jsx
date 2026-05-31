@@ -117,7 +117,7 @@ export default function CasesPage() {
             <div data-hero-item className="mb-6 flex items-center gap-4">
               <div className="relative hidden md:block">
                 <div className="h-px w-20 bg-[var(--color-accent)]" />
-                <div className="absolute left-0 top-[6px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
               </div>
 
               <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">

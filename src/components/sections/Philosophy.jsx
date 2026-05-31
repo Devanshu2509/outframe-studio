@@ -183,7 +183,7 @@ export default function Philosophy() {
         >
           <div className="theme-animate relative hidden md:block">
             <div className="h-px w-20 bg-[var(--color-accent)]" />
-            <div className="absolute left-0 top-[6px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+            <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
           </div>
 
           <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
@@ -225,7 +225,7 @@ export default function Philosophy() {
 
                   <div className="theme-animate relative hidden sm:block">
                     <div className="h-px w-14 bg-[var(--color-accent)] opacity-70 transition-all duration-300 group-hover:w-16" />
-                    <div className="absolute left-0 top-[6px] h-[8px] w-9 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_8px)_100%,8px_100%)]" />
+                    <div className="absolute left-0  h-[8px] w-9 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_8px)_100%,8px_100%)]" />
                   </div>
                 </div>
 
