@@ -10,10 +10,12 @@
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-surface: var(--surface);
 }
 
 :root {
   --bg: #f3f3f1;
+  --surface: #fbfbf9;
   --fg: #111111;
   --accent: #df1408;
   --muted: #7a7a7e;
@@ -23,6 +25,7 @@
 
 [data-theme="dark"] {
   --bg: #0a0a0c;
+  --surface: #141418;
   --fg: #f0efec;
   --accent: #d90f05;
   --muted: #929297;
@@ -153,4 +156,12 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+:root {
+  --color-button-text: #000000;
+}
+
+[data-theme='dark'] {
+  --color-button-text: #ffffff;
 }

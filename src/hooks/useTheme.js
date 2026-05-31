@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState } from 'react'
 
 const THEME_TRANSITION_MS = 1150
+const THEME_STORAGE_KEY = 'outframe-theme'
+
+function getInitialTheme() {
+  if (typeof window === 'undefined') return 'dark'
+
+  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    return savedTheme
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState('dark')
+  const [theme, setTheme] = useState(getInitialTheme)
   const timeoutRef = useRef(null)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
   }, [theme])
 
   useEffect(() => {

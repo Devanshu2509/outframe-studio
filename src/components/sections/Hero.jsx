@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import HeroScene from '../three/HeroScene'
 
-const words = ['SISTEMAS', 'SOLUÇÕES', 'SITES', 'APPS']
+const words = ['SYSTEMS', 'SOLUTIONS', 'WEBSITES', 'APPS']
+const SIDE_BLEED = 24
 
 function HeroBlob() {
   return (
@@ -10,20 +11,16 @@ function HeroBlob() {
       <div className="absolute right-[-10%] top-[-10%] h-[120%] w-[52%] opacity-[0.96] max-[900px]:right-[-18%] max-[900px]:top-[-4%] max-[900px]:h-[108%] max-[900px]:w-[68%]">
         <HeroScene />
       </div>
-
       <div
         className="theme-animate absolute inset-y-0 right-[-2%] w-[40%] opacity-[0.08] dark:opacity-[0.16]"
         style={{
-          background:
-            'linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.025) 42%, rgba(0,0,0,0) 100%)',
+          background: 'linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.025) 42%, rgba(0,0,0,0) 100%)',
         }}
       />
-
       <div
         className="theme-animate absolute right-[-8%] top-[-10%] h-[88%] w-[58%] opacity-[0.14] dark:opacity-[0.3]"
         style={{
-          background:
-            'radial-gradient(circle at 68% 18%, rgba(255,120,120,0.12), transparent 0 20%), radial-gradient(circle at 76% 36%, rgba(255,90,90,0.08), transparent 0 24%), radial-gradient(circle at 78% 62%, rgba(255,80,80,0.06), transparent 0 28%)',
+          background: 'radial-gradient(circle at 68% 18%, rgba(255,120,120,0.12), transparent 0 20%), radial-gradient(circle at 76% 36%, rgba(255,90,90,0.08), transparent 0 24%), radial-gradient(circle at 78% 62%, rgba(255,80,80,0.06), transparent 0 28%)',
           filter: 'blur(10px)',
         }}
       />
@@ -32,95 +29,261 @@ function HeroBlob() {
 }
 
 export default function Hero() {
-  const [index, setIndex] = useState(0)
-  const wordRef = useRef(null)
-  const maskRef = useRef(null)
+  // Heading intro animation refs
+  const headingGroupRef = useRef(null)
+  const headingOverlayRef = useRef(null)
+  const introLineRef = useRef(null)
+  const subTagRef = useRef(null)
+
+  // Infinite word loop animation refs
+  const containerRef = useRef(null)
+  const textGroupRef = useRef(null)
+  const textSpanRef = useRef(null)
+  const overlayRef = useRef(null)
+  const measureRef = useRef(null)
+  
+  // Mouse scroll indicator refs
+  const mouseIconRef = useRef(null)
+  const scrollIndicatorRef = useRef(null)
 
   useEffect(() => {
-    let timer
+    const container = containerRef.current
+    const textGroup = textGroupRef.current
+    const textSpan = textSpanRef.current
+    const overlay = overlayRef.current
+    const measure = measureRef.current
+    const mouseIcon = mouseIconRef.current
+    const scrollIndicator = scrollIndicatorRef.current
 
-    const tl = gsap.timeline({
-      onComplete: () => {
-        timer = setTimeout(() => {
-          setIndex(prev => (prev + 1) % words.length)
-        }, 140)
-      },
+    // Heading elements
+    const headingGroup = headingGroupRef.current
+    const headingOverlay = headingOverlayRef.current
+    const introLine = introLineRef.current
+    const subTag = subTagRef.current
+
+    if (!container || !textGroup || !textSpan || !overlay || !measure) return
+
+    // Pre-measure loop words
+    const widths = words.map(word => {
+      measure.textContent = word
+      return Math.ceil(measure.getBoundingClientRect().width) + SIDE_BLEED * 2
     })
 
-    tl.set(maskRef.current, {
-      scaleX: 0,
-      transformOrigin: 'left center',
-    })
-      .set(wordRef.current, {
-        x: -10,
-        opacity: 0,
-      })
-      .to(maskRef.current, {
+    // Initialize Infinite word states
+    gsap.set(container, { width: widths[0] })
+    gsap.set(overlay, { width: widths[0], scaleX: 0, transformOrigin: 'left center' })
+    gsap.set(textGroup, { opacity: 0 }) // Set to 0 initially so it reveals after heading intro
+    textSpan.textContent = words[0]
+
+    // Initialize Intro heading states
+    gsap.set(headingOverlay, { scaleX: 0, transformOrigin: 'left center' })
+    gsap.set(headingGroup, { opacity: 0 })
+    if (introLine) gsap.set(introLine, { scaleX: 0, transformOrigin: 'left center' })
+    if (subTag) gsap.set(subTag, { opacity: 0, y: -10 })
+    if (mouseIcon) gsap.set(mouseIcon, { opacity: 0 })
+
+    // Create unique intro timeline
+    const introTl = gsap.timeline()
+
+    introTl
+      // A small grace delay for page rendering setup
+      .to({}, { duration: 0.2 })
+      // Smoothly fade up subtag text
+      .to(subTag, { opacity: 0.7, y: 0, duration: 0.5, ease: 'power2.out' })
+      // 1. Heading overlay block slides IN cleanly
+      .to(headingOverlay, {
         scaleX: 1,
-        duration: 0.34,
-        ease: 'power2.out',
-      })
-      .to(
-        wordRef.current,
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.22,
-          ease: 'power2.out',
-        },
-        0.12
-      )
-      .to(maskRef.current, {
-        scaleX: 0,
-        transformOrigin: 'right center',
-        duration: 0.32,
+        duration: 0.6,
         ease: 'power2.inOut',
-        delay: 1.2,
+      }, '-=0.2')
+      // 2. Turn heading text visible behind block coverage
+      .set(headingGroup, { opacity: 1 })
+      // 3. Heading overlay slides OUT to the right revealing OUTFRAME
+      .set(headingOverlay, { transformOrigin: 'right center' })
+      .to(headingOverlay, {
+        scaleX: 0,
+        duration: 0.68,
+        ease: 'power3.out',
       })
+      // 4. Draw out the geometric horizontal line divider smoothly
+      .to(introLine, {
+        scaleX: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+      }, '-=0.4')
+      // 5. Fire up the first word's reveal block
+      .set(overlay, { transformOrigin: 'left center' })
+      .to(overlay, {
+        scaleX: 1,
+        duration: 0.6,
+        ease: 'power2.inOut',
+      }, '-=0.5')
+      .set(textGroup, { opacity: 1 })
+      .set(overlay, { transformOrigin: 'right center' })
+      .to(overlay, {
+        scaleX: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+      })
+      // 6. Fade mouse indicator in gracefully at the bottom
+      .to(mouseIcon, {
+        opacity: 0.8,
+        duration: 0.5,
+        ease: 'power2.out'
+      }, '-=0.2')
+
+    // --- INFINITE TEXT REVEAL LOOP ---
+    const masterTl = gsap.timeline({ repeat: -1 })
+
+    words.forEach((currentWord, index) => {
+      const nextIndex = (index + 1) % words.length
+      const nextWidth = widths[nextIndex]
+      const nextWord = words[nextIndex]
+
+      masterTl
+        .to({}, { duration: 2.2 })
+        .to(textGroup, {
+          opacity: 0,
+          duration: 0.2,
+          ease: 'power2.out',
+        })
+        .add(() => {
+          gsap.set([container, overlay], { width: nextWidth })
+          textSpan.textContent = nextWord
+        })
+        .set(overlay, { transformOrigin: 'left center' })
+        .to(overlay, {
+          scaleX: 1,
+          duration: 0.6,
+          ease: 'power2.inOut',
+        })
+        .add(() => {
+          gsap.set(textGroup, { opacity: 1 })
+        })
+        .set(overlay, { transformOrigin: 'right center' })
+        .to(overlay, {
+          scaleX: 0,
+          duration: 0.68,
+          ease: 'power3.out',
+        })
+    })
+
+    // Pause infinite loop until intro timeline completes cleanly
+    masterTl.pause()
+    introTl.eventCallback('onComplete', () => {
+      masterTl.play()
+    })
+
+    // --- MOUSE WHEEL SCROLL ANIMATION ---
+    let wheelTl
+    if (scrollIndicator) {
+      wheelTl = gsap.timeline({ repeat: -1 })
+      wheelTl
+        .set(scrollIndicator, { y: 0, opacity: 0 })
+        .to(scrollIndicator, { opacity: 1, duration: 0.3 })
+        .to(scrollIndicator, { y: 14, duration: 0.9, ease: 'power2.out' }, '-=0.1')
+        .to(scrollIndicator, { opacity: 0, duration: 0.3 }, '-=0.3')
+        .to({}, { duration: 0.3 })
+    }
+
+    // --- SCROLL HANDLING TO FADE OUT MOUSE ICON ---
+    const handleScroll = () => {
+      if (!mouseIcon || introTl.isActive()) return
+      const scrollY = window.scrollY
+      const progress = Math.min(scrollY / 120, 1)
+      const targetOpacity = (1 - progress) * 0.8
+
+      gsap.set(mouseIcon, { 
+        opacity: targetOpacity,
+        pointerEvents: targetOpacity === 0 ? 'none' : 'auto'
+      })
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
-      tl.kill()
-      clearTimeout(timer)
+      introTl.kill()
+      masterTl.kill()
+      wheelTl?.kill()
+      window.removeEventListener('scroll', handleScroll)
     }
-  }, [index])
+  }, [])
 
   return (
-    <section id="inicio" className="relative flex min-h-screen items-center overflow-hidden">
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
       <HeroBlob />
 
-      <div className="relative z-2 w-full px-[clamp(2rem,4vw,4rem)] py-24 pl-[clamp(11.5rem,14vw,14.5rem)] max-[900px]:pl-[clamp(4rem,6vw,5.6rem)] max-[640px]:px-4 max-[640px]:pl-[1.4rem]">
+      <div className="relative z-2 w-full px-[clamp(2rem,4vw,4rem)] py-24 pl-[clamp(14.5rem,18.5vw,18.5rem)] max-[900px]:pl-[clamp(5.25rem,8vw,6.8rem)] max-[640px]:px-4 max-[640px]:pl-[1.4rem]">
         <div className="mt-[2.8vh] w-full max-w-280 max-[640px]:mt-0">
-          <span className="theme-animate ml-[0.3rem] block font-display text-[clamp(1.55rem,1vw+1rem,2.1rem)] tracking-[0.17em] text-[color:color-mix(in_srgb,var(--color-fg)_70%,transparent)]">
+          <span 
+            ref={subTagRef}
+            className="theme-animate ml-[0.3rem] block font-display text-[clamp(1.55rem,1vw+1rem,2.1rem)] tracking-[0.17em] text-[color:color-mix(in_srgb,var(--color-fg)_70%,transparent)]"
+          >
             {'<HELLO WORLD/>'}
           </span>
 
           <div className="mt-3 flex items-center gap-[clamp(1.4rem,2.2vw,1.95rem)]">
-            <h1 className="theme-animate m-0 font-display text-[clamp(5.9rem,8.7vw,9.4rem)] leading-[0.9] tracking-[-0.04em] max-[900px]:text-[clamp(3.8rem,10vw,6.4rem)]">
-              OUTFRAME
-            </h1>
+            
+            {/* Main Heading Envelope with matching Reveal Overlay Block */}
+            <div className="relative inline-flex items-center overflow-hidden">
+              <div 
+                ref={headingOverlayRef}
+                className="pointer-events-none absolute inset-0 z-[3] bg-[var(--color-accent)] will-change-transform"
+              />
+              <h1 
+                ref={headingGroupRef}
+                className="theme-animate m-0 font-display text-[clamp(5.9rem,8.7vw,9.4rem)] leading-[0.9] tracking-[-0.04em] max-[900px]:text-[clamp(3.8rem,10vw,6.4rem)] will-change-opacity"
+              >
+                OUTFRAME
+              </h1>
+            </div>
 
-            <div className="theme-animate h-px w-[clamp(11rem,17vw,16rem)] translate-y-2.75 bg-(--color-line) max-[640px]:hidden" />
+            <div 
+              ref={introLineRef}
+              className="theme-animate h-px w-[clamp(11rem,17vw,16rem)] translate-y-2.75 bg-(--color-line) max-[640px]:hidden will-change-transform" 
+            />
           </div>
 
-          <div className="mt-[-0.1rem] flex items-end gap-3">
-            <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[0.9] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.04em]">
-              +
-            </div>
-
-            <div className="relative flex h-[clamp(5.2rem,6.7vw,7.1rem)] items-center overflow-hidden">
-              <div ref={maskRef} className="hero-word-mask" />
+          <div className="mt-[-0.1rem]">
+            <div 
+              ref={containerRef} 
+              className="relative inline-flex items-center gap-3 px-6 min-h-[clamp(5.6rem,7vw,7.4rem)] overflow-hidden will-change-[width]"
+            >
               <div
-                ref={wordRef}
-                className="theme-animate relative z-[2] whitespace-nowrap font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[0.92] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
-              >
-                {words[index]}
+                ref={overlayRef}
+                className="pointer-events-none absolute inset-y-0 left-0 z-[3] bg-[var(--color-accent)] will-change-transform"
+              />
+
+              <div ref={textGroupRef} className="relative z-[2] flex items-center gap-3 will-change-opacity">
+                <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[1] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.05em]">
+                  +
+                </div>
+
+                <span 
+                  ref={textSpanRef} 
+                  className="theme-animate whitespace-nowrap font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.02] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
+                />
               </div>
             </div>
+
+            <span
+              ref={measureRef}
+              className="pointer-events-none absolute left-0 top-0 whitespace-nowrap font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.02] tracking-[-0.035em] opacity-0 invisible"
+              aria-hidden="true"
+            />
           </div>
         </div>
       </div>
 
-      <div className="theme-animate absolute bottom-[2.2rem] left-1/2 h-[42px] w-[24px] -translate-x-1/2 rounded-full border border-[color:color-mix(in_srgb,var(--color-fg)_28%,transparent)] opacity-80 before:absolute before:left-1/2 before:top-2 before:h-[9px] before:w-[3px] before:-translate-x-1/2 before:rounded-full before:bg-[color:color-mix(in_srgb,var(--color-fg)_44%,transparent)]" />
+      <div 
+        ref={mouseIconRef}
+        className="theme-animate absolute bottom-[2.2rem] left-1/2 h-[42px] w-[24px] -translate-x-1/2 rounded-full border border-[color:color-mix(in_srgb,var(--color-fg)_28%,transparent)] transition-opacity duration-300 will-change-opacity"
+      >
+        <div 
+          ref={scrollIndicatorRef}
+          className="absolute left-1/2 top-2 h-[9px] w-[3px] -translate-x-1/2 rounded-full bg-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]" 
+        />
+      </div>
     </section>
   )
 }

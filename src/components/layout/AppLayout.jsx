@@ -1,17 +1,18 @@
 import { useId } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../../hooks/useTheme'
 
 function BrandMark() {
   return (
-    <div className="theme-animate relative grid h-[74px] w-[74px] place-items-center border border-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)] text-[var(--color-fg)] before:absolute before:left-[-2px] before:top-[-2px] before:h-1 before:w-1 before:rounded-full before:bg-current before:shadow-[70px_0_0_currentColor,0_70px_0_currentColor,70px_70px_0_currentColor] max-[900px]:h-[58px] max-[900px]:w-[58px] max-[900px]:before:shadow-[54px_0_0_currentColor,0_54px_0_currentColor,54px_54px_0_currentColor]">
-      <div className="font-display text-center text-[0.96rem] leading-[0.82] max-[900px]:text-[0.82rem]">
+    <Link to="/" className="theme-animate relative grid h-[74px] w-[74px] place-items-center border border-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)] text-[var(--color-fg)] before:absolute before:left-[-2px] before:top-[-2px] before:h-[4px] before:w-[4px] before:rounded-full before:bg-current before:shadow-[70px_0_0_currentColor,0_70px_0_currentColor,70px_70px_0_currentColor] max-[900px]:h-[62px] max-[900px]:w-[62px] max-[900px]:before:shadow-[58px_0_0_currentColor,0_58px_0_currentColor,58px_58px_0_currentColor] max-[640px]:h-[56px] max-[640px]:w-[56px] max-[640px]:before:shadow-[52px_0_0_currentColor,0_52px_0_currentColor,52px_52px_0_currentColor]">
+      <div className="font-display text-center text-[0.92rem] leading-[0.82] max-[900px]:text-[0.8rem] max-[640px]:text-[0.72rem]">
         OUT
         <br />
         FRA
         <br />
         ME
       </div>
-    </div>
+    </Link>
   )
 }
 
@@ -70,84 +71,102 @@ function ThemeIcon({ theme }) {
 }
 
 const navItems = [
-  { href: '#servicos', label: 'Serviços' },
-  { href: '#cases', label: 'Cases' },
-  { href: '#sobre', label: 'Sobre' },
-  { href: '#contato', label: 'Contato' },
+  { to: '/services', label: 'Services' },
+  { to: '/cases', label: 'Cases' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
 
 export default function AppLayout({ children }) {
   const { theme, toggleTheme } = useTheme()
+  const location = useLocation()
 
   return (
     <div className="theme-stage relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
-      <aside className="fixed inset-y-[30px] left-[30px] z-40 flex w-[92px] flex-col items-center max-[900px]:w-[66px] max-[640px]:inset-y-[16px] max-[640px]:left-[16px] max-[640px]:w-[56px]">
-        <div className="mt-[2px] flex flex-col items-center gap-[3.1rem]">
-          <BrandMark />
-        </div>
+      <aside className="fixed my-14 mx-4 left-[34px] top-[24px] bottom-[24px] z-40 flex w-[82px] flex-col items-center max-[900px]:left-[24px] max-[900px]:top-[18px] max-[900px]:bottom-[18px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:top-[14px] max-[640px]:bottom-[14px] max-[640px]:w-[56px]">
+        <BrandMark />
 
-        <div className="flex flex-1 items-center">
-          <nav className="flex flex-col gap-[1.9rem] max-[900px]:gap-[1.55rem] max-[640px]:gap-[1.35rem]">
-            {navItems.map(item => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="theme-animate font-display rotate-180 text-[0.8rem] uppercase tracking-[0.11em] text-[color:color-mix(in_srgb,var(--color-fg)_82%,transparent)] transition-colors duration-200 hover:text-[var(--color-fg)] [writing-mode:vertical-rl] max-[900px]:text-[0.64rem] max-[640px]:text-[0.58rem]"
+        <nav className="mt-[60px] flex flex-col gap-[20px] max-[900px]:mt-[28px] max-[900px]:gap-[15px] max-[640px]:mt-[22px] max-[640px]:gap-[13px]">
+          {navItems.map(item => {
+            const isActive = location.pathname === item.to
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[var(--color-accent)] opacity-100'
+                    : 'opacity-80 text-[color:color-mix(in_srgb,var(--color-fg)_78%,transparent)] hover:text-[var(--color-fg)]'
+                }`}
               >
                 {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
+              </Link>
+            )
+          })}
+        </nav>
 
-        <div className="mb-[3px] flex flex-col items-center gap-[0.78rem]">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="theme-animate text-[var(--color-fg)]"
+        <div className="mt-auto flex flex-col items-center gap-[12px] max-[900px]:gap-[11px] max-[640px]:gap-[10px]">
+          <a
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
           >
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-          </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] hover:text-[var(--color-accent)] transition-colors duration-200 max-[640px]:h-[16px] max-[640px]:w-[16px]"
+            >
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+          </a>
 
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="theme-animate text-[var(--color-fg)]"
+          <a
+            href="https://instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
           >
-            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-          </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="26"
+              height="26"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] hover:text-[var(--color-accent)] transition-colors duration-200 max-[640px]:h-[16px] max-[640px]:w-[16px]"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
 
-          <div className="theme-animate rounded-[0.28rem] border border-[color:color-mix(in_srgb,var(--color-fg)_36%,transparent)] px-[0.4rem] py-[0.16rem] font-display text-[0.66rem] leading-none">
+          <div className="theme-animate rounded-[0.24rem] border border-[color:color-mix(in_srgb,var(--color-fg)_32%,transparent)] px-[0.34rem] py-[0.16rem] font-display text-[0.89rem] leading-none text-[color:color-mix(in_srgb,var(--color-fg)_82%,transparent)] max-[640px]:text-[0.5rem]">
             EN
           </div>
         </div>
       </aside>
 
       <button
-        className="theme-animate fixed right-[30px] top-[30px] z-[60] grid h-[50px] w-[50px] place-items-center text-[var(--color-fg)] max-[640px]:right-[16px] max-[640px]:top-[16px] max-[640px]:h-[46px] max-[640px]:w-[46px]"
+        className="theme-animate cursor-pointer fixed right-[30px] top-[30px] z-[60] grid h-[50px] w-[50px] place-items-center text-[var(--color-fg)] max-[640px]:right-[16px] max-[640px]:top-[16px] max-[640px]:h-[46px] max-[640px]:w-[46px]"
         onClick={toggleTheme}
         aria-label="Toggle theme"
       >
         <ThemeIcon theme={theme} />
       </button>
 
-      <div className="relative ml-[132px] min-h-screen max-[900px]:ml-[96px] max-[640px]:ml-[72px]">
+      <div className="relative ml-[126px] min-h-screen max-[900px]:ml-[94px] max-[640px]:ml-[66px]">
         <div className="relative min-h-screen">{children}</div>
       </div>
     </div>
