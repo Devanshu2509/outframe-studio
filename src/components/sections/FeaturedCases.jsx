@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import TransitionLink from '../transitions/TransitionLink'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -229,7 +229,7 @@ export default function FeaturedCases() {
                   : 'aspect-[4/5]'
 
             return (
-              <Link
+              <TransitionLink
                 key={item.id}
                 to={item.href}
                 ref={(el) => (itemsRef.current[i] = el)}
@@ -280,7 +280,7 @@ export default function FeaturedCases() {
                     </h3>
                   </div>
                 </article>
-              </Link>
+              </TransitionLink>
             )
           })}
         </div>

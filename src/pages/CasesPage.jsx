@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import TransitionLink from '../components/transitions/TransitionLink'
+import CtaButton from '../components/ui/CtaButton'
+import { usePageTransition } from '../components/transitions/PageTransitionProvider'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
@@ -7,6 +9,7 @@ import { projects } from '../data/projects'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function CasesPage() {
+  const { isTransitioning } = usePageTransition()
   const pageRef = useRef(null)
   const heroRef = useRef(null)
   const horizontalRef = useRef(null)
@@ -41,6 +44,8 @@ export default function CasesPage() {
   }, [])
 
   useLayoutEffect(() => {
+    if (isTransitioning) return
+
     const page = pageRef.current
     const horizontal = horizontalRef.current
     const track = trackRef.current
@@ -88,23 +93,32 @@ export default function CasesPage() {
         const panels = panelRefs.current.filter(Boolean)
         if (!panels.length) return
 
-        gsap.set(track, { x: 0 })
+        const getStartOffset = () =>
+          Math.round(
+            Math.min(160, Math.max(72, horizontal.clientWidth * 0.12))
+          )
 
         const getDistance = () =>
           Math.max(0, track.scrollWidth - horizontal.clientWidth)
 
-        const scrollTween = gsap.to(track, {
-          x: () => -getDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: horizontal,
-            start: 'top top',
-            end: () => `+=${getDistance()}`,
-            pin: true,
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-          },
-        })
+        gsap.set(track, { x: getStartOffset() })
+
+        const scrollTween = gsap.fromTo(
+          track,
+          { x: () => getStartOffset() },
+          {
+            x: () => -getDistance(),
+            ease: 'none',
+            scrollTrigger: {
+              trigger: horizontal,
+              start: 'top top',
+              end: () => `+=${getDistance() + getStartOffset()}`,
+              pin: true,
+              scrub: 0.8,
+              invalidateOnRefresh: true,
+            },
+          }
+        )
 
         panels.forEach((panel) => {
           const image = panel.querySelector('[data-panel-image]')
@@ -152,13 +166,14 @@ export default function CasesPage() {
       })
     }, page)
 
-    ScrollTrigger.refresh()
+    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
 
     return () => {
+      cancelAnimationFrame(refreshFrame)
       mm.revert()
       ctx.revert()
     }
-  }, [])
+  }, [isTransitioning])
 
   return (
     <div
@@ -234,10 +249,10 @@ export default function CasesPage() {
         </section>
       </div>
 
-      <section className="theme-animate hidden bg-[var(--color-bg)] text-[var(--color-fg)] lg:block">
+      <section className="theme-animate -ml-[126px] hidden w-screen max-w-none text-[var(--color-fg)] lg:block max-[900px]:-ml-[94px] max-[640px]:-ml-[66px]">
         <div
           ref={horizontalRef}
-          className="theme-animate relative h-screen overflow-hidden bg-[var(--color-bg)]"
+          className="theme-animate relative h-screen overflow-hidden"
         >
           <div ref={trackRef} className="flex h-full w-max">
             {projects.map((project, index) => (
@@ -272,7 +287,7 @@ export default function CasesPage() {
                   </div>
 
                   <div className="relative col-span-6 flex items-center justify-center">
-                    <Link to={`/cases/${project.slug}`} className="group relative block w-full">
+                    <TransitionLink to={`/cases/${project.slug}`} className="group relative block w-full">
                       <div
                         className={`theme-animate relative z-10 mx-auto overflow-hidden bg-[var(--color-bg)] ${
                           index % 2 === 0
@@ -294,7 +309,7 @@ export default function CasesPage() {
 
                         <div className="theme-animate absolute inset-0 z-10 bg-[linear-gradient(to_top,color-mix(in_srgb,black_46%,transparent),transparent_58%)]" />
                       </div>
-                    </Link>
+                    </TransitionLink>
                   </div>
 
                   <div className="theme-animate relative z-20 col-span-3 flex flex-col justify-end pb-[8vh]">
@@ -310,20 +325,9 @@ export default function CasesPage() {
                       {project.impact}
                     </p>
 
-                    <Link
-                      to={`/cases/${project.slug}`}
-                      className="theme-animate group relative mt-8 inline-flex w-fit items-center gap-4 overflow-hidden bg-[var(--color-accent)] px-8 py-4 font-display text-xs uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-                    >
-                      <span className="translate-y-[0.05em]">Open Case</span>
-                      <svg
-                        className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                        viewBox="0 0 24 24"
-                        fill="currentColor"
-                        aria-hidden="true"
-                      >
-                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                      </svg>
-                    </Link>
+                    <CtaButton to={`/cases/${project.slug}`} className="mt-8">
+                      Open Case
+                    </CtaButton>
                   </div>
                 </div>
               </article>
@@ -341,7 +345,7 @@ export default function CasesPage() {
                 data-mobile-panel
                 className="theme-animate border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6"
               >
-                <Link to={`/cases/${project.slug}`} className="group block">
+                <TransitionLink to={`/cases/${project.slug}`} className="group block">
                   <div className="theme-animate relative aspect-[4/5] overflow-hidden bg-[var(--color-bg)]">
                     <img
                       src={project.image}
@@ -367,7 +371,7 @@ export default function CasesPage() {
                       </h2>
                     </div>
                   </div>
-                </Link>
+                </TransitionLink>
 
                 <p className="theme-animate mt-5 max-w-[34rem] font-sans text-[0.97rem] font-medium leading-[1.85] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
                   {project.impact}
@@ -384,20 +388,9 @@ export default function CasesPage() {
                   ))}
                 </div>
 
-                <Link
-                  to={`/cases/${project.slug}`}
-                  className="theme-animate group relative mt-6 inline-flex w-fit items-center gap-4 overflow-hidden bg-[var(--color-accent)] px-7 py-3.5 font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-                >
-                  <span className="translate-y-[0.05em]">Open Case</span>
-                  <svg
-                    className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                  </svg>
-                </Link>
+                <CtaButton to={`/cases/${project.slug}`} className="mt-6">
+                  Open Case
+                </CtaButton>
               </article>
             ))}
           </div>

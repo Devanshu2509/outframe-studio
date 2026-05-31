@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import CtaButton from '../ui/CtaButton'
 
 export default function AboutFinalCTA() {
   return (
@@ -57,20 +57,7 @@ export default function AboutFinalCTA() {
 
             <div className="md:col-span-5 md:pl-6">
               <div className="flex flex-col items-start gap-5">
-                <Link
-                  to="/contact"
-                  className="theme-animate group relative inline-flex w-fit items-center gap-4 overflow-hidden bg-[var(--color-accent)] px-8 py-4 font-display text-xs uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-                >
-                  <svg
-                    className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                  >
-                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                  </svg>
-                  <span className="translate-y-[0.05em]">Start a Project</span>
-                </Link>
+                <CtaButton to="/contact">Start a Project</CtaButton>
 
                 <p className="m-0 max-w-[21rem] font-sans text-[0.92rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_48%,transparent)]">
                   Tell us what you’re building. We’ll reply with a clear next step, scope direction, and whether we’re the right fit.

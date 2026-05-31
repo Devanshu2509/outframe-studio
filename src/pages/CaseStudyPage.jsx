@@ -1,5 +1,7 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import TransitionLink from '../components/transitions/TransitionLink'
+import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
@@ -263,13 +265,13 @@ export default function CaseStudyPage() {
           <p className="font-display text-[clamp(2rem,4vw,4rem)] uppercase">
             Case not found
           </p>
-          <Link
+          <TransitionLink
             to="/cases"
             className="mt-6 inline-flex items-center gap-3 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[var(--color-accent)]"
           >
             Back to cases
             <span className="h-px w-8 bg-current" />
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     )
@@ -395,13 +397,13 @@ export default function CaseStudyPage() {
                     data-rail-item
                     className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6"
                   >
-                    <Link
+                    <TransitionLink
                       to="/cases"
                       className="inline-flex items-center gap-3 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_54%,transparent)] transition-colors duration-300 hover:text-[var(--color-accent)]"
                     >
                       Back to cases
                       <span className="h-px w-8 bg-current" />
-                    </Link>
+                    </TransitionLink>
                   </div>
                 </div>
               </div>
@@ -546,7 +548,7 @@ export default function CaseStudyPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-end">
             <div className="border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-5 md:border-b-0 md:pb-0">
               {previousProject ? (
-                <Link to={`/cases/${previousProject.slug}`} className="group block">
+                <TransitionLink to={`/cases/${previousProject.slug}`} className="group block">
                   <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
                     Previous Case
                   </div>
@@ -556,7 +558,7 @@ export default function CaseStudyPage() {
                   <p className="mt-3 max-w-[26rem] font-sans text-[0.95rem] font-medium leading-[1.8] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
                     {previousProject.label}
                   </p>
-                </Link>
+                </TransitionLink>
               ) : (
                 <div className="opacity-40">
                   <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
@@ -570,25 +572,12 @@ export default function CaseStudyPage() {
             </div>
 
             <div className="flex justify-start md:justify-center">
-              <Link
-                to="/cases"
-                className="group inline-flex items-center gap-4 bg-[var(--color-accent)] px-8 py-4 font-display text-xs uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-              >
-                <span className="translate-y-[0.05em]">All Cases</span>
-                <svg
-                  className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                </svg>
-              </Link>
+              <CtaButton to="/cases">All Cases</CtaButton>
             </div>
 
             <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:border-t-0 md:pt-0 md:text-right">
               {nextProject ? (
-                <Link to={`/cases/${nextProject.slug}`} className="group block">
+                <TransitionLink to={`/cases/${nextProject.slug}`} className="group block">
                   <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
                     Next Case
                   </div>
@@ -598,7 +587,7 @@ export default function CaseStudyPage() {
                   <p className="mt-3 ml-auto max-w-[26rem] font-sans text-[0.95rem] font-medium leading-[1.8] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
                     {nextProject.label}
                   </p>
-                </Link>
+                </TransitionLink>
               ) : (
                 <div className="opacity-40 md:text-right">
                   <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">

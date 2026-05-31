@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import CtaButton from '../ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -9,7 +9,6 @@ export default function CallToAction() {
   const sectionRef = useRef(null)
   const textRef = useRef(null)
   const btnRef = useRef(null)
-  const lineTopRef = useRef(null)
   const lineBottomRef = useRef(null)
   const tickerViewportRef = useRef(null)
   const tickerTrackRef = useRef(null)
@@ -21,22 +20,7 @@ export default function CallToAction() {
     if (!section || !tickerViewport || !track) return
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        [lineTopRef.current, lineBottomRef.current],
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 72%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
-
+     
       gsap.fromTo(
         textRef.current,
         { opacity: 0, y: 56 },
@@ -105,10 +89,6 @@ export default function CallToAction() {
       className="theme-animate relative w-full overflow-hidden bg-[var(--color-bg)] py-[clamp(5rem,10vw,8rem)] text-[var(--color-fg)]"
     >
       <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)]">
-        <div
-          ref={lineTopRef}
-          className="theme-animate mb-14 h-px origin-left bg-[color:color-mix(in_srgb,var(--color-fg)_14%,transparent)]"
-        />
       </div>
 
       <div className="mb-14 overflow-hidden">
@@ -155,39 +135,9 @@ export default function CallToAction() {
           ref={btnRef}
           className="flex flex-wrap items-center gap-x-8 gap-y-5"
         >
-          <Link
-            to="/contact"
-            className="theme-animate group relative inline-flex items-center gap-5 overflow-hidden bg-[var(--color-accent)] px-10 py-5 font-display text-sm font-black uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-          >
-            <span className="translate-y-[0.05em]">Contact Us</span>
-            <svg
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </Link>
+          <CtaButton to="/contact">Contact Us</CtaButton>
 
-          <Link
-            to="/cases"
-            className="theme-animate group inline-flex items-center gap-3 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_62%,transparent)] transition-colors duration-200 hover:text-[var(--color-fg)]"
-          >
-            <span>View All Cases</span>
-            <svg
-              className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </Link>
+          <CtaButton to="/cases">View All Cases</CtaButton>
         </div>
 
         <div

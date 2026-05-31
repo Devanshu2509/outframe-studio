@@ -1,12 +1,14 @@
 import { useId } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { useTheme } from '../../hooks/useTheme'
+import TransitionLink from '../transitions/TransitionLink'
 
 function BrandMark() {
   return (
-    <Link
+    <TransitionLink
       to="/"
-      className="theme-animate relative grid h-[74px] w-[74px] place-items-center border border-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)] text-[var(--color-fg)] before:absolute before:left-[-2px] before:top-[-2px] before:h-[4px] before:w-[4px] before:rounded-full before:bg-current before:shadow-[70px_0_0_currentColor,0_70px_0_currentColor,70px_70px_0_currentColor] max-[900px]:h-[62px] max-[900px]:w-[62px] max-[900px]:before:shadow-[58px_0_0_currentColor,0_58px_0_currentColor,58px_58px_0_currentColor] max-[640px]:h-[56px] max-[640px]:w-[56px] max-[640px]:before:shadow-[52px_0_0_currentColor,0_52px_0_currentColor,52px_52px_0_currentColor]"
+      skipTransition
+      className="theme-animate relative grid h-[74px] w-[74px] place-items-center border border-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)] bg-[color:color-mix(in_srgb,var(--color-bg)_55%,transparent)] text-[var(--color-fg)] backdrop-blur-[2px] before:absolute before:left-[-2px] before:top-[-2px] before:h-[4px] before:w-[4px] before:rounded-full before:bg-current before:shadow-[70px_0_0_currentColor,0_70px_0_currentColor,70px_70px_0_currentColor] max-[900px]:h-[62px] max-[900px]:w-[62px] max-[900px]:before:shadow-[58px_0_0_currentColor,0_58px_0_currentColor,58px_58px_0_currentColor] max-[640px]:h-[56px] max-[640px]:w-[56px] max-[640px]:before:shadow-[52px_0_0_currentColor,0_52px_0_currentColor,52px_52px_0_currentColor]"
     >
       <div className="font-display text-center text-[0.92rem] leading-[0.82] max-[900px]:text-[0.8rem] max-[640px]:text-[0.72rem]">
         OUT
@@ -15,7 +17,7 @@ function BrandMark() {
         <br />
         ME
       </div>
-    </Link>
+    </TransitionLink>
   )
 }
 
@@ -34,7 +36,9 @@ function ThemeIcon({ theme }) {
             r="9"
             fill="black"
             style={{
-              transform: isDark ? 'translate3d(0,0,0)' : 'translate3d(100%,-100%,0)',
+              transform: isDark
+                ? 'translate3d(0,0,0)'
+                : 'translate3d(100%,-100%,0)',
               transformOrigin: 'center',
               transition: 'transform 400ms cubic-bezier(0.4, 0, 0.2, 1)',
             }}
@@ -86,7 +90,7 @@ export default function AppLayout({ children }) {
 
   return (
     <div className="theme-stage relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
-      <aside className="pointer-events-none fixed left-[34px] top-[24px] bottom-[24px] z-40 mx-4 my-14 flex w-[82px] flex-col items-center max-[900px]:left-[24px] max-[900px]:top-[18px] max-[900px]:bottom-[18px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:top-[14px] max-[640px]:bottom-[14px] max-[640px]:w-[56px]">
+      <aside className="pointer-events-none fixed left-[34px] top-[24px] bottom-[24px] z-40 mx-4 my-14 flex w-[82px] flex-col items-center bg-transparent max-[900px]:left-[24px] max-[900px]:top-[18px] max-[900px]:bottom-[18px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:top-[14px] max-[640px]:bottom-[14px] max-[640px]:w-[56px]">
         <div className="pointer-events-auto">
           <BrandMark />
         </div>
@@ -96,17 +100,17 @@ export default function AppLayout({ children }) {
             const isActive = location.pathname === item.to
 
             return (
-              <Link
+              <TransitionLink
                 key={item.to}
                 to={item.to}
-                className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] transition-colors duration-200 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
+                className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] [text-shadow:0_0_14px_var(--color-bg),0_1px_3px_color-mix(in_srgb,var(--color-bg)_70%,transparent)] scale-x-[0.96] transition-colors duration-200 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
                   isActive
                     ? 'text-[var(--color-accent)] opacity-100'
                     : 'text-[color:color-mix(in_srgb,var(--color-fg)_78%,transparent)] opacity-80 hover:text-[var(--color-fg)]'
                 }`}
               >
                 {item.label}
-              </Link>
+              </TransitionLink>
             )
           })}
         </nav>

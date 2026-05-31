@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import CtaButton from '../ui/CtaButton'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -79,22 +80,9 @@ export default function About() {
             OUTFRAME IS A BRAND FOCUSED ON CREATING UNIQUE WEB SOLUTIONS – FROM WEBSITES TO COMPLETE SYSTEMS – DESIGNED TO TAKE YOUR BUSINESS TO A NEW DIGITAL LEVEL. EACH PROJECT IS CUSTOM-MADE, WITH STRATEGIC CODE AND DESIGN ALIGNED WITH YOUR BRAND'S IDENTITY. HERE, EVERY DETAIL IS THOUGHT OUT TO GO BEYOND THE FRAME, BEYOND THE CODE.
           </p>
 
-          <a
-            href="#contact"
-            className="theme-animate group relative mt-2 inline-flex items-center justify-between gap-4 overflow-hidden bg-[var(--color-accent)] px-7 py-4 font-sans text-sm font-black uppercase tracking-[0.16em] text-[var(--color-button-text)] no-underline [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98]"
-          >
-            <svg
-              className="theme-animate h-4 w-4 shrink-0 translate-y-[0.02em] text-[var(--color-button-text)] transition-transform duration-300 group-hover:translate-x-1"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-            </svg>
-            <span className="theme-animate translate-y-[0.05em] text-[var(--color-button-text)]">
-              Contact Us
-            </span>
-          </a>
+          <CtaButton href="#contact" className="mt-2">
+            Contact Us
+          </CtaButton>
         </div>
 
         {/* RIGHT COLUMN: ASSETS & DESIGN ELEMENTS */}

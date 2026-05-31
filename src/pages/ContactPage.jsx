@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 
 export default function ContactPage() {
@@ -290,23 +291,9 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                  <button
-                    type="submit"
-                    disabled={formState === 'submitting'}
-                    className="theme-animate group relative inline-flex w-fit items-center gap-4 overflow-hidden bg-[var(--color-accent)] px-10 py-5 font-display text-sm uppercase tracking-[0.18em] text-[var(--color-button-text)] [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
-                  >
-                    <span className="translate-y-[0.05em]">
-                      {formState === 'submitting' ? 'Sending...' : 'Send Message'}
-                    </span>
-                    <svg
-                      className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      aria-hidden="true"
-                    >
-                      <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-                    </svg>
-                  </button>
+                  <CtaButton type="submit" disabled={formState === 'submitting'}>
+                    {formState === 'submitting' ? 'Sending...' : 'Send Message'}
+                  </CtaButton>
 
                   <div className="min-h-[1.25rem]">
                     {formState === 'success' && (
