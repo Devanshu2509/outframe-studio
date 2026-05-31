@@ -172,9 +172,6 @@ export default function Philosophy() {
       ref={sectionRef}
       className="theme-animate relative w-full overflow-hidden bg-[var(--color-bg)] px-[clamp(1.5rem,6vw,6rem)] py-[clamp(5rem,9vw,8rem)] text-[var(--color-fg)]"
     >
-      <div className="pointer-events-none absolute right-[-2%] top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[clamp(7rem,17vw,22rem)] font-black uppercase leading-none tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_3%,transparent)]">
-        OUTFRAME
-      </div>
 
       <div className="mx-auto w-full max-w-7xl">
         <div

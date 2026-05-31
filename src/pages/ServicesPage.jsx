@@ -42,6 +42,8 @@ export default function ServicesPage() {
   const heroRef = useRef(null)
   const rowsRef = useRef([])
 
+  rowsRef.current = []
+
   useLayoutEffect(() => {
     const page = pageRef.current
     if (!page) return
@@ -93,39 +95,71 @@ export default function ServicesPage() {
       ref={pageRef}
       className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
     >
-      <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)] py-28 md:py-32">
-        <section className="relative mb-20 md:mb-24">
-          <div className="pointer-events-none absolute right-[-2%] top-0 select-none whitespace-nowrap font-display text-[clamp(6rem,16vw,17rem)] font-black uppercase leading-none tracking-[0.02em] text-[color:color-mix(in_srgb,var(--color-fg)_3%,transparent)]">
-            SERVICES
-          </div>
+      <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)] py-24 md:py-28">
+        <section
+          ref={heroRef}
+          className="theme-animate relative border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-10 md:pb-12"
+        >
+          <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-end">
+            <div className="xl:col-span-8">
+              <div data-hero-item className="mb-6 flex items-center gap-4">
+                <div className="theme-animate relative hidden md:block">
+                  <div className="h-px w-20 bg-[var(--color-accent)]" />
+                  <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                </div>
 
-          <div ref={heroRef} className="relative z-10 max-w-5xl">
-            <div data-hero-item className="mb-6 flex items-center gap-4">
-              <div className="theme-animate relative hidden md:block">
-                <div className="h-px w-20 bg-[var(--color-accent)]" />
-                <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
+                  01 — Services
+                </span>
               </div>
 
-              <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                01 — Services
-              </span>
+              <h1
+                data-hero-item
+                className="m-0 max-w-[9ch] font-display text-[clamp(3.8rem,7vw,7.6rem)] uppercase leading-[0.84] tracking-[-0.055em]"
+              >
+                Less Noise.
+                <br />
+                <span className="text-[var(--color-accent)]">More Intent.</span>
+              </h1>
             </div>
 
-            <h1
-              data-hero-item
-              className="m-0 max-w-4xl font-display text-[clamp(3.5rem,7.5vw,7.5rem)] uppercase leading-[0.86] tracking-[-0.05em]"
-            >
-              Less Noise.
-              <br />
-              More Intent.
-            </h1>
+            <div className="xl:col-span-4 xl:pb-2">
+              <div
+                data-hero-item
+                className="max-w-[24rem] xl:ml-auto"
+              >
+                <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
+                  <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+                    Capabilities
+                  </span>
+                  <span className="font-display text-[clamp(1.2rem,2vw,1.8rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
+                    04
+                  </span>
+                </div>
 
-            <p
-              data-hero-item
-              className="mt-8 max-w-[28rem] font-sans text-[clamp(0.95rem,1vw,1rem)] font-medium uppercase leading-[1.8] tracking-[0.12em] text-[color:color-mix(in_srgb,var(--color-fg)_54%,transparent)]"
-            >
-              A focused set of capabilities for brands that want clarity, depth, and performance.
-            </p>
+                <p className="font-sans text-[0.96rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
+                  A focused set of capabilities for founders and brands that need clarity,
+                  stronger systems, and high-performance digital experiences.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            data-hero-item
+            className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
+          >
+            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+              Strategy, design, build, motion
+            </div>
+
+            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
+              Websites · Products · Systems · Interactive Experiences
+            </div>
+
+            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
+              Selected capabilities below
+            </div>
           </div>
         </section>
 
