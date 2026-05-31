@@ -147,7 +147,7 @@ export default function TeamSection() {
     >
       <div
         ref={headerRef}
-        className="team-header pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center"
+        className="team-header theme-animate pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center"
       >
         <div className="flex items-center gap-4">
           <div className="relative hidden md:block">
@@ -180,7 +180,7 @@ export default function TeamSection() {
               return (
                 <div
                   key={colIndex}
-                  className="aspect-square flex-1 bg-[var(--color-bg)]"
+                  className="theme-animate aspect-square flex-1 bg-[var(--color-bg)]"
                 >
                   {member && (
                     <article
