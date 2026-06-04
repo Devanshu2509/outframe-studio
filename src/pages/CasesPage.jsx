@@ -93,26 +93,18 @@ export default function CasesPage() {
         const panels = panelRefs.current.filter(Boolean)
         if (!panels.length) return
 
-        const getStartOffset = () =>
-          Math.round(
-            Math.min(160, Math.max(72, horizontal.clientWidth * 0.12))
-          )
-
         const getDistance = () =>
           Math.max(0, track.scrollWidth - horizontal.clientWidth)
 
-        gsap.set(track, { x: getStartOffset() })
-
-        const scrollTween = gsap.fromTo(
+        const scrollTween = gsap.to(
           track,
-          { x: () => getStartOffset() },
           {
             x: () => -getDistance(),
             ease: 'none',
             scrollTrigger: {
               trigger: horizontal,
               start: 'top top',
-              end: () => `+=${getDistance() + getStartOffset()}`,
+              end: () => `+=${getDistance()}`,
               pin: true,
               scrub: 0.8,
               invalidateOnRefresh: true,
@@ -254,7 +246,11 @@ export default function CasesPage() {
           ref={horizontalRef}
           className="theme-animate relative h-screen overflow-hidden"
         >
-          <div ref={trackRef} className="flex h-full w-max">
+          <div
+            ref={trackRef}
+            className="flex h-full w-max"
+            style={{ paddingLeft: 'clamp(72px, 12vw, 160px)' }}
+          >
             {projects.map((project, index) => (
               <article
                 key={project.id}
@@ -317,7 +313,7 @@ export default function CasesPage() {
                       Case Study
                     </div>
 
-                    <h2 className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(2.8rem,4.8vw,5.4rem)] uppercase leading-[0.86] tracking-[-0.055em]">
+                    <h2 className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(2.2rem,4.2vw,4.8rem)] uppercase leading-[0.86] tracking-[-0.055em]">
                       {project.title}
                     </h2>
 

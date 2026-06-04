@@ -139,7 +139,7 @@ export default function ContactPage() {
               </div>
               <a
                 href="mailto:hello@outframe.studio"
-                className="theme-animate inline-block font-display text-[clamp(1.35rem,2vw,1.9rem)] uppercase leading-[1.05] tracking-[-0.02em] text-[var(--color-fg)] transition-colors duration-300 hover:text-[var(--color-accent)]"
+                className="theme-animate inline-block font-display text-[clamp(1.35rem,2vw,1.5rem)] uppercase leading-[1.05] tracking-[-0.02em] text-[var(--color-fg)] transition-colors duration-300 hover:text-[var(--color-accent)]"
               >
                 hello@outframe.studio
               </a>
