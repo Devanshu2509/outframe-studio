@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Footer from '../components/sections/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -209,6 +210,7 @@ export default function ServicesPage() {
   }, [])
 
   return (
+    <>
     <div
       ref={pageRef}
       className="theme-animate relative z-10 min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
@@ -365,7 +367,7 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <div className="theme-animate mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)] pb-20 pt-16 md:pb-24 md:pt-20">
+      {/* <div className="theme-animate mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)] pb-20 pt-16 md:pb-24 md:pt-20">
         <section>
           <div className="theme-animate flex flex-wrap items-center justify-between gap-8 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-10">
             <p className="theme-animate m-0 max-w-[14ch] font-display text-[clamp(1.5rem,2.6vw,2.6rem)] uppercase leading-[0.95] tracking-[-0.02em] text-[var(--color-fg)]">
@@ -374,7 +376,10 @@ export default function ServicesPage() {
             <CtaButton to="/contact">Start a Project</CtaButton>
           </div>
         </section>
-      </div>
+      </div> */}
     </div>
+
+    <Footer />
+    </>
   )
 }

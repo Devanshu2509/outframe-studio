@@ -2,14 +2,12 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import HeroScene from '../three/HeroScene'
 
-
 const words = [
   { text: 'SYSTEMS', scale: 1 },
   { text: 'SOLUTIONS', scale: 1 },
   { text: 'WEBSITES', scale: 1 },
   { text: 'APPS', scale: 0.85 },
 ]
-const SIDE_BLEED = 24
 
 function HeroBlob() {
   return (
@@ -65,11 +63,18 @@ export default function Hero() {
 
     if (!container || !textGroup || !textSpan || !overlay || !measure) return
 
-    // Pre-measure loop words
+    // Measure the exact layout components
+    const plusEl = textGroup.querySelector('div')
+    const plusWidth = plusEl ? plusEl.getBoundingClientRect().width : 0
+    const CONTAINER_PADDING = 48
+    const GAP = 12
+
+    // Pre-measure loop words properly
     const widths = words.map(wordObj => {
       measure.textContent = wordObj.text
-      // Add extra padding to measurement so text never gets squeezed
-      return Math.ceil(measure.getBoundingClientRect().width) + SIDE_BLEED * 2
+      const wordWidth = measure.getBoundingClientRect().width
+      const exactWidth = CONTAINER_PADDING + plusWidth + GAP + (wordWidth * wordObj.scale)
+      return Math.ceil(exactWidth) + 4
     })
 
     // Initialize Infinite word states
@@ -88,21 +93,30 @@ export default function Hero() {
 
     const introTl = gsap.timeline()
 
+    // --- OVERLAPPED REVEAL ANIMATION ---
     introTl
       .to({}, { duration: 0.2 })
       .to(subTag, { opacity: 0.7, y: 0, duration: 0.5, ease: 'power2.out' })
-      .to(headingOverlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, '-=0.2')
-      .set(headingGroup, { opacity: 1 })
-      .set(headingOverlay, { transformOrigin: 'right center' })
-      .to(headingOverlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' })
-      .to(introLine, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, '-=0.4')
-      .set(overlay, { transformOrigin: 'left center' })
-      .to(overlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, '-=0.5')
-      .set(textGroup, { opacity: 1 })
-      .set(overlay, { transformOrigin: 'right center' })
-      .to(overlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' })
-      .to(mouseIcon, { opacity: 0.8, duration: 0.5, ease: 'power2.out' }, '-=0.2')
+      .add('revealStart', '-=0.2') // We create a master timestamp label here
+      
+      // 1. TOP TEXT (OUTFRAME) - Starts exactly at 'revealStart' (0ms)
+      .to(headingOverlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, 'revealStart')
+      .set(headingGroup, { opacity: 1 }, 'revealStart+=0.6') 
+      .set(headingOverlay, { transformOrigin: 'right center' }, 'revealStart+=0.6')
+      .to(headingOverlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' }, 'revealStart+=0.6')
 
+      // 2. BOTTOM TEXT (+ SYSTEMS) - Starts exactly 400ms (0.4s) AFTER 'revealStart'
+      .set(overlay, { transformOrigin: 'left center' }, 'revealStart+=0.4')
+      .to(overlay, { scaleX: 1, duration: 0.6, ease: 'power2.inOut' }, 'revealStart+=0.4')
+      .set(textGroup, { opacity: 1 }, 'revealStart+=1.0') // 0.4s delay + 0.6s duration = 1.0s
+      .set(overlay, { transformOrigin: 'right center' }, 'revealStart+=1.0')
+      .to(overlay, { scaleX: 0, duration: 0.68, ease: 'power3.out' }, 'revealStart+=1.0')
+
+      // 3. SEPARATOR LINE - Sweeps in smoothly right after the top text covers
+      .to(introLine, { scaleX: 1, duration: 0.8, ease: 'power3.out' }, 'revealStart+=0.5')
+
+      // 4. MOUSE ICON - Fades in near the end
+      .to(mouseIcon, { opacity: 0.8, duration: 0.5, ease: 'power2.out' }, 'revealStart+=1.3')
     // --- INFINITE TEXT REVEAL LOOP ---
     const masterTl = gsap.timeline({ repeat: -1 })
 
@@ -199,7 +213,6 @@ export default function Hero() {
           <div className="mt-[-0.1rem]">
             <div 
               ref={containerRef} 
-              // INCREASED container min-height and added explicit vertical padding (py-[0.18em])
               className="relative inline-flex items-center gap-3 px-6 py-[0.18em] min-h-[clamp(6.2rem,8.4vw,8.6rem)] overflow-hidden will-change-[width] max-[900px]:min-h-[clamp(4.2rem,9vw,6.2rem)]"
             >
               <div
@@ -214,7 +227,6 @@ export default function Hero() {
 
                 <span 
                   ref={textSpanRef} 
-                  // INCREASED line height to 1.12 and added bottom padding (pb-[0.12em]) to fix cropping
                   className="theme-animate block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
                 />
               </div>
@@ -222,7 +234,6 @@ export default function Hero() {
 
             <span
               ref={measureRef}
-              // MUST match visible styling
               className="pointer-events-none absolute left-0 top-0 block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] opacity-0 invisible"
               aria-hidden="true"
             />

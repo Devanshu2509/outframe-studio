@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
+import Footer from '../components/sections/Footer'
 
 export default function ContactPage() {
   const heroRef = useRef(null)
@@ -59,6 +60,7 @@ export default function ContactPage() {
   }
 
   return (
+    <>
     <div
       ref={pageRef}
       className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
@@ -309,5 +311,7 @@ export default function ContactPage() {
         </section>
       </div>
     </div>
+      <Footer />
+    </>
   )
 }

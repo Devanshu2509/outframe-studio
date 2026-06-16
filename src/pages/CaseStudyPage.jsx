@@ -5,6 +5,7 @@ import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
+import Footer from '../components/sections/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -278,6 +279,7 @@ export default function CaseStudyPage() {
   }
 
   return (
+    <>
     <div
       ref={pageRef}
       className="theme-animate relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
@@ -603,5 +605,7 @@ export default function CaseStudyPage() {
         </section>
       </div>
     </div>
+    <Footer />
+    </>
   )
 }

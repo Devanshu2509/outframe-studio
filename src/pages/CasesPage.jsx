@@ -5,6 +5,7 @@ import { usePageTransition } from '../components/transitions/PageTransitionProvi
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from '../data/projects'
+import Footer from '../components/sections/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -168,6 +169,7 @@ export default function CasesPage() {
   }, [isTransitioning])
 
   return (
+    <>
     <div
       ref={pageRef}
       className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
@@ -393,5 +395,8 @@ export default function CasesPage() {
         </section>
       </div>
     </div>
+
+    <Footer />
+    </>
   )
 }

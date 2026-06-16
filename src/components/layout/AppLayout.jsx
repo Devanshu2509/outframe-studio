@@ -1,7 +1,8 @@
-import { useId } from 'react'
+import { useId, useRef, useLayoutEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTheme } from '../../hooks/useTheme'
 import TransitionLink from '../transitions/TransitionLink'
+import gsap from 'gsap'
 
 function BrandMark() {
   return (
@@ -87,11 +88,84 @@ const navItems = [
 export default function AppLayout({ children }) {
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  
+  const sidebarRef = useRef(null)
+
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ delay: 0.2 })
+
+      // Get exact logo height for perfect initial centering
+      const logoEl = sidebarRef.current.querySelector('.brand-logo')
+      const startHeight = logoEl ? logoEl.offsetHeight : 74
+
+      // 1. Fade IN the border/frame immediately
+      tl.fromTo(
+        '.sidebar-frame',
+        { opacity: 0 },
+        { opacity: 1, duration: 0.4, ease: 'power2.out' }
+      )
+
+      tl.fromTo(
+        sidebarRef.current,
+        { height: startHeight },
+        {
+          height: 'auto',
+          duration: 1.8,
+          ease: 'power4.inOut',
+        },
+        "<" // Start at the same time as the frame fade-in
+      )
+
+      // 3. Stagger reveal nav items
+      tl.fromTo(
+        '.nav-item',
+        { opacity: 0, y: 15, scale: 0.95 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+        },
+        "-=0.9" // Reveal while the expansion is slowing down
+      )
+
+      // 4. Reveal footer
+      tl.fromTo(
+        '.sidebar-footer',
+        { opacity: 0, y: 10 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+        },
+        "<+=0.2"
+      )
+
+      // 5. Fade OUT the border/frame at the very end
+      tl.to(
+        '.sidebar-frame',
+        { opacity: 0, duration: 0.6, ease: 'power2.inOut' },
+        "-=0.5" 
+      )
+      
+    }, sidebarRef)
+
+    return () => ctx.revert()
+  }, [])
 
   return (
     <div className="theme-stage relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
-      <aside className="pointer-events-none fixed left-[34px] top-[24px] bottom-[24px] z-40 mx-4 my-14 flex w-[82px] flex-col items-center bg-transparent max-[900px]:left-[24px] max-[900px]:top-[18px] max-[900px]:bottom-[18px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:top-[14px] max-[640px]:bottom-[14px] max-[640px]:w-[56px]">
-        <div className="pointer-events-auto">
+      <aside 
+        ref={sidebarRef}
+        className="pointer-events-none fixed left-[34px] top-1/2 z-40 flex w-[82px] -translate-y-1/2 flex-col items-center overflow-hidden bg-transparent max-[900px]:left-[24px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:w-[56px]"
+      >
+        <div className="sidebar-frame pointer-events-none absolute inset-0 z-[-1] rounded-[8px] border border-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] opacity-0" />
+
+        <div className="brand-logo pointer-events-auto shrink-0">
           <BrandMark />
         </div>
 
@@ -100,22 +174,28 @@ export default function AppLayout({ children }) {
             const isActive = location.pathname === item.to
 
             return (
-              <TransitionLink
-                key={item.to}
-                to={item.to}
-                className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] [text-shadow:0_0_14px_var(--color-bg),0_1px_3px_color-mix(in_srgb,var(--color-bg)_70%,transparent)] scale-x-[0.96] transition-colors duration-200 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
-                  isActive
-                    ? 'text-[var(--color-accent)] opacity-100'
-                    : 'text-[color:color-mix(in_srgb,var(--color-fg)_78%,transparent)] opacity-80 hover:text-[var(--color-fg)]'
-                }`}
+              <div 
+                key={item.to} 
+                className="nav-item opacity-0" 
               >
-                {item.label}
-              </TransitionLink>
+                <TransitionLink
+                  to={item.to}
+                  className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] [text-shadow:0_0_14px_var(--color-bg),0_1px_3px_color-mix(in_srgb,var(--color-bg)_70%,transparent)] scale-x-[0.96] transition-colors duration-200 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
+                    isActive
+                      ? 'text-[var(--color-accent)]'
+                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_78%,transparent)] hover:text-[var(--color-fg)]'
+                  }`}
+                >
+                  {item.label}
+                </TransitionLink>
+              </div>
             )
           })}
         </nav>
 
-        <div className="pointer-events-auto mt-auto flex flex-col items-center gap-[12px] max-[900px]:gap-[11px] max-[640px]:gap-[10px]">
+        <div 
+          className="sidebar-footer pointer-events-auto mt-[50px] mb-[20px] flex flex-col items-center gap-[12px] opacity-0 max-[900px]:mt-[28px] max-[900px]:gap-[11px] max-[640px]:mt-[22px] max-[640px]:gap-[10px]"
+        >
           <a
             href="https://wa.me/"
             target="_blank"

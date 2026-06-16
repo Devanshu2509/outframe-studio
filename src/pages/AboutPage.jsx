@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import TeamSection from '../components/sections/TeamSection'
 import AboutFinalCTA from '../components/sections/AboutFinalCTA'
+import Footer from '../components/sections/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -321,7 +322,9 @@ export default function AboutPage() {
       </div>
 
       <TeamSection />
-      <AboutFinalCTA />
+     
+      {/* <AboutFinalCTA /> */}
+       <Footer />
     </>
   )
 }
