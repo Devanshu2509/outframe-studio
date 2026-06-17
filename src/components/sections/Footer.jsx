@@ -204,9 +204,9 @@ export default function Footer() {
           </div>
 
           <div className="flex gap-4">
-            <a href="/privacy" className="hover:text-[var(--color-fg)] transition-colors">Privacy</a>
+            <TransitionLink to="/privacy" className="hover:text-[var(--color-fg)] transition-colors">Privacy</TransitionLink>
             <span>|</span>
-            <a href="/terms" className="hover:text-[var(--color-fg)] transition-colors">Terms</a>
+            <TransitionLink to="/terms" className="hover:text-[var(--color-fg)] transition-colors">Terms</TransitionLink>
           </div>
         </div>
       </div>

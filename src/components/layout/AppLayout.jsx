@@ -95,7 +95,6 @@ export default function AppLayout({ children }) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.2 })
 
-      // Get exact logo height for perfect initial centering
       const logoEl = sidebarRef.current.querySelector('.brand-logo')
       const startHeight = logoEl ? logoEl.offsetHeight : 74
 
@@ -110,11 +109,11 @@ export default function AppLayout({ children }) {
         sidebarRef.current,
         { height: startHeight },
         {
-          height: 'auto',
+          height: 'calc(100dvh - 200px)', 
           duration: 1.8,
           ease: 'power4.inOut',
         },
-        "<" // Start at the same time as the frame fade-in
+        "<" 
       )
 
       // 3. Stagger reveal nav items
@@ -129,7 +128,7 @@ export default function AppLayout({ children }) {
           stagger: 0.1,
           ease: 'power3.out',
         },
-        "-=0.9" // Reveal while the expansion is slowing down
+        "-=0.9" 
       )
 
       // 4. Reveal footer
@@ -161,47 +160,50 @@ export default function AppLayout({ children }) {
     <div className="theme-stage relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
       <aside 
         ref={sidebarRef}
-        className="pointer-events-none fixed left-[34px] top-1/2 z-40 flex w-[82px] -translate-y-1/2 flex-col items-center overflow-hidden bg-transparent max-[900px]:left-[24px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:w-[56px]"
+        className="pointer-events-none fixed left-[90px] top-1/2 z-40 flex w-[82px] -translate-y-1/2 flex-col items-center overflow-hidden bg-transparent max-[900px]:left-[24px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:w-[56px]"
       >
-        <div className="sidebar-frame pointer-events-none absolute inset-0 z-[-1] rounded-[8px] border border-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] opacity-0" />
+        <div className="sidebar-frame pointer-events-none absolute inset-0 z-[-1] rounded-[10px] border-[0.5px] border-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] opacity-0" />
 
         <div className="brand-logo pointer-events-auto shrink-0">
           <BrandMark />
         </div>
 
-        <nav className="pointer-events-auto mt-[60px] flex flex-col gap-[20px] max-[900px]:mt-[28px] max-[900px]:gap-[15px] max-[640px]:mt-[22px] max-[640px]:gap-[13px]">
+        <nav className="pointer-events-auto my-auto flex flex-col gap-[30px] max-[900px]:gap-[20px] max-[640px]:gap-[16px]">
           {navItems.map((item) => {
-            const isActive = location.pathname === item.to
+            const isActive = location.pathname === item.to ||
+              (item.to !== '/' && location.pathname.startsWith(item.to))
 
             return (
-              <div 
-                key={item.to} 
-                className="nav-item opacity-0" 
-              >
+              <div key={item.to} className="nav-item opacity-0 relative flex flex-col items-center gap-[7px]">
                 <TransitionLink
                   to={item.to}
-                  className={`theme-animate origin-center font-display rotate-180 text-[1.4rem] uppercase tracking-[0.1em] [writing-mode:vertical-rl] [text-shadow:0_0_14px_var(--color-bg),0_1px_3px_color-mix(in_srgb,var(--color-bg)_70%,transparent)] scale-x-[0.96] transition-colors duration-200 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
+                  className={`theme-animate origin-center font-display rotate-180 uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] transition-all duration-300 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
                     isActive
-                      ? 'text-[var(--color-accent)]'
-                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_78%,transparent)] hover:text-[var(--color-fg)]'
+                      ? 'text-[var(--color-accent)] text-[1.45rem] scale-100 '
+                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] text-[1.4rem] hover:text-[var(--color-fg)]'
                   }`}
                 >
                   {item.label}
                 </TransitionLink>
+                 {/* Active dot indicator */}
+                <span
+                  className="block rounded-full transition-all duration-500"
+                  style={{
+                    width: isActive ? '5px' : '3px',
+                    height: isActive ? '5px' : '3px',
+                    background: isActive ? 'var(--color-accent)' : 'color-mix(in_srgb, var(--color-fg) 24%, transparent)',
+                    boxShadow: isActive
+                      ? '0 0 0 2px color-mix(in_srgb, var(--color-accent) 30%, transparent), 0 0 8px var(--color-accent)'
+                      : 'none',
+                  }}
+                />
               </div>
             )
           })}
         </nav>
 
-        <div 
-          className="sidebar-footer pointer-events-auto mt-[50px] mb-[20px] flex flex-col items-center gap-[12px] opacity-0 max-[900px]:mt-[28px] max-[900px]:gap-[11px] max-[640px]:mt-[22px] max-[640px]:gap-[10px]"
-        >
-          <a
-            href="https://wa.me/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp"
-          >
+        <div className="sidebar-footer pointer-events-auto mb-2 flex flex-col items-center gap-[16px] opacity-0 max-[900px]:mb-0 max-[640px]:mb-0">
+          <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="26"
@@ -218,12 +220,7 @@ export default function AppLayout({ children }) {
             </svg>
           </a>
 
-          <a
-            href="https://instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-          >
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="26"

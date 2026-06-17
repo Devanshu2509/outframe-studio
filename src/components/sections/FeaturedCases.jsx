@@ -13,7 +13,7 @@ const cases = [
     year: '2024',
     href: '/cases/lumina-brand',
     image:
-      'https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1600&q=80',
+      '/lumia.jpg',
     span: 'large',
   },
   {
@@ -23,7 +23,7 @@ const cases = [
     year: '2024',
     href: '/cases/vertex-saas',
     image:
-      'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=80',
+      '/vertex.jpg',
     span: 'small',
   },
   {
@@ -33,7 +33,7 @@ const cases = [
     year: '2023',
     href: '/cases/koan-studio',
     image:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80',
+      '/koan.jpg',
     span: 'wide',
   },
   {
@@ -43,7 +43,7 @@ const cases = [
     year: '2023',
     href: '/cases/forma-health',
     image:
-      'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=80',
+      '/forma.jpg',
     span: 'small',
   },
 ]

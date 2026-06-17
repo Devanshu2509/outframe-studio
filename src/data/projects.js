@@ -7,7 +7,7 @@ export const projects = [
     label: 'Brand Identity · Web',
     year: '2024',
     tech: ['React', 'Three.js', 'GSAP'],
-    image: '/bird.jpg',
+    image: '/lumia.jpg',
     featured: true,
     impact:
       'Repositioned a premium lighting brand through a custom digital experience and a more immersive storytelling system. The new platform helped the collection feel less like a conventional product catalogue and more like a considered design presentation, allowing the brand to communicate atmosphere, detail, and craft with greater confidence.',
@@ -31,7 +31,7 @@ export const projects = [
     label: 'Platform · Dashboard',
     year: '2024',
     tech: ['Next.js', 'TypeScript', 'Supabase'],
-    image: '/bird.jpg',
+    image: '/vertex.jpg',
     impact:
       'Designed a real-time analytics platform with stronger decision visibility for enterprise teams. The redesigned experience made dense operational information easier to scan, reduced friction across different user roles, and created a more reliable product foundation for long-term growth.',
     desc:
@@ -54,7 +54,7 @@ export const projects = [
     label: 'Portfolio · Motion',
     year: '2023',
     tech: ['WebGL', 'GLSL Shader', 'GSAP'],
-    image: '/bird.jpg',
+    image: '/koan.jpg',
     impact:
       'Built a portfolio experience centered on motion, atmosphere, and interaction-led storytelling. The final site gave the studio a clearer digital identity and turned the portfolio into an authored experience rather than a sequence of conventional project pages.',
     desc:
@@ -77,7 +77,7 @@ export const projects = [
     label: 'App · Design System',
     year: '2023',
     tech: ['React Native', 'Figma', 'Node.js'],
-    image: '/bird.jpg',
+    image: '/forma.jpg',
     impact:
       'Created a consistent product system to support scale across mobile touchpoints. The work gave the startup a clearer foundation for shipping new features while improving cohesion, usability, and internal design-development alignment.',
     desc:
@@ -100,7 +100,7 @@ export const projects = [
     label: 'E-Commerce · Web',
     year: '2023',
     tech: ['Next.js', 'Shopify', 'Tailwind'],
-    image: '/bird.jpg',
+    image: '/echo.jpg',
     impact:
       'Improved the storefront experience with a custom front-end and smoother shopping interactions. The new system helped the brand feel more premium while also making discovery, browsing, and purchase flow more fluid for users.',
     desc:
@@ -123,7 +123,7 @@ export const projects = [
     label: 'Portfolio · 3D',
     year: '2022',
     tech: ['Three.js', 'React', 'GSAP'],
-    image: '/bird.jpg',
+    image: '/nova.jpg',
     impact:
       'Translated architectural presentation into a more immersive digital showcase. The final experience helped the studio communicate space, depth, and sequence more effectively than a traditional image-led portfolio.',
     desc:

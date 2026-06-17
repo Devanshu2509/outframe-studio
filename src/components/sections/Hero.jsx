@@ -181,7 +181,7 @@ export default function Hero() {
     <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
       <HeroBlob />
 
-      <div className="relative z-2 w-full px-[clamp(2rem,4vw,4rem)] py-24 pl-[clamp(14.5rem,18.5vw,18.5rem)] max-[900px]:pl-[clamp(5.25rem,8vw,6.8rem)] max-[640px]:px-4 max-[640px]:pl-[1.4rem]">
+      <div className="relative z-2 w-full px-[clamp(2rem,4vw,4rem)] py-24 pl-[clamp(28.5rem,18.5vw,18.5rem)] max-[900px]:pl-[clamp(5.25rem,8vw,6.8rem)] max-[640px]:px-4 max-[640px]:pl-[1.4rem]">
         <div className="mt-[2.8vh] w-full max-w-280 max-[640px]:mt-0">
           <span 
             ref={subTagRef}
