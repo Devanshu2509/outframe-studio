@@ -179,8 +179,8 @@ export default function AppLayout({ children }) {
                   to={item.to}
                   className={`theme-animate origin-center font-display rotate-180 uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] transition-all duration-300 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
                     isActive
-                      ? 'text-[var(--color-accent)] text-[1.45rem] scale-100 '
-                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] text-[1.4rem] hover:text-[var(--color-fg)]'
+                      ? 'text-[var(--color-accent)] text-[1.2rem] scale-100'
+                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] text-[1.2rem] hover:text-[var(--color-fg)]'
                   }`}
                 >
                   {item.label}
