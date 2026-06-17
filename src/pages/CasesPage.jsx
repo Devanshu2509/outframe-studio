@@ -159,10 +159,7 @@ export default function CasesPage() {
       })
     }, page)
 
-    const refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
-
     return () => {
-      cancelAnimationFrame(refreshFrame)
       mm.revert()
       ctx.revert()
     }

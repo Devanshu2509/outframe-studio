@@ -139,7 +139,12 @@ export function PageTransitionProvider({ children }) {
         transitionActiveRef.current = false
         setIsTransitioning(false)
         activeTimelineRef.current = null
-        ScrollTrigger.refresh()
+        
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            ScrollTrigger.refresh()
+          })
+        })
       },
     })
 
