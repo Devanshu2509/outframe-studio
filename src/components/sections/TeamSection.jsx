@@ -73,6 +73,7 @@ export default function TeamSection() {
           pin: header,
           pinSpacing: false,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
         })
 
         cards.forEach((card, index) => {

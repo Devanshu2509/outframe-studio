@@ -142,6 +142,7 @@ export function PageTransitionProvider({ children }) {
         
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
+            ScrollTrigger.sort()
             ScrollTrigger.refresh()
           })
         })

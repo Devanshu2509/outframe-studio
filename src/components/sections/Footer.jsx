@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CtaButton from '../ui/CtaButton'
 import TransitionLink from '../transitions/TransitionLink'
+import { usePageTransition } from '../transitions/PageTransitionProvider'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,11 +12,14 @@ export default function Footer() {
   const ctaRef = useRef(null)
   const giantTextRef = useRef(null)
 
+  const { isTransitioning } = usePageTransition()
+
   useLayoutEffect(() => {
     const footer = footerRef.current
     const cta = ctaRef.current
     const giantText = giantTextRef.current
 
+    if (isTransitioning) return
     if (!footer) return
 
     const ctx = gsap.context(() => {
@@ -33,6 +37,7 @@ export default function Footer() {
             scrollTrigger: {
               trigger: cta,
               start: 'top 85%',
+              refreshPriority: -1,
             },
           }
         )
@@ -51,6 +56,7 @@ export default function Footer() {
           scrollTrigger: {
             trigger: '.footer-column-container',
             start: 'top 90%',
+            refreshPriority: -1,
           },
         }
       )
@@ -70,6 +76,7 @@ export default function Footer() {
             scrollTrigger: {
               trigger: giantText,
               start: 'top 95%',
+              refreshPriority: -1,
             },
           }
         )
@@ -93,7 +100,7 @@ export default function Footer() {
     }, footer)
 
     return () => ctx.revert()
-  }, [])
+  }, [isTransitioning])
 
   return (
     <footer 

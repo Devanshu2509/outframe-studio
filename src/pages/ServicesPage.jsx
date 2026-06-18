@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { usePageTransition } from '../components/transitions/PageTransitionProvider'
 import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -125,10 +126,42 @@ export default function ServicesPage() {
   const cardsRef = useRef([])
   const mediaRef = useRef([])
 
+  const { isTransitioning } = usePageTransition()
+
   cardsRef.current = []
   mediaRef.current = []
 
+ useLayoutEffect(() => {
+    const page = pageRef.current
+    const cards = cardsRef.current.filter(Boolean)
+    cards.forEach((card, i) => {
+      gsap.set(card, { yPercent: i === 0 ? 0 : 100, zIndex: i })
+    })
+
+    const heroItems = heroRef.current?.querySelectorAll('[data-hero-item]')
+    if (!heroItems?.length) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        heroItems,
+        { opacity: 0, y: 16 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.72,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+        }
+      )
+    }, page)
+
+    return () => ctx.revert()
+  }, [])
+
   useLayoutEffect(() => {
+    if (isTransitioning) return
+
     const page = pageRef.current
     const stack = stackRef.current
     const cards = cardsRef.current.filter(Boolean)
@@ -137,29 +170,6 @@ export default function ServicesPage() {
     if (!page || !stack || !cards.length) return
 
     const ctx = gsap.context(() => {
-      const heroItems = heroRef.current?.querySelectorAll('[data-hero-item]')
-
-      if (heroItems?.length) {
-        gsap.fromTo(
-          heroItems,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.85,
-            stagger: 0.08,
-            ease: 'power3.out',
-          }
-        )
-      }
-
-      cards.forEach((card, i) => {
-        gsap.set(card, {
-          yPercent: i === 0 ? 0 : 100,
-          zIndex: i,
-        })
-      })
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stack,
@@ -169,6 +179,7 @@ export default function ServicesPage() {
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
         },
       })
 
@@ -207,7 +218,7 @@ export default function ServicesPage() {
     }, page)
 
     return () => ctx.revert()
-  }, [])
+  }, [isTransitioning])
 
   return (
     <>

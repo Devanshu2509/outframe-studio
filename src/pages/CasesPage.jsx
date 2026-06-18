@@ -109,6 +109,7 @@ export default function CasesPage() {
               pin: true,
               scrub: 0.8,
               invalidateOnRefresh: true,
+              refreshPriority: 1,
             },
           }
         )
