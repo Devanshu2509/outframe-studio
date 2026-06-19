@@ -69,22 +69,22 @@ export default function TermsPage() {
       }
 
       // Section rows stagger reveal
-      gsap.fromTo(
-        '.terms-section-row',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.terms-section-row',
-            start: 'top 88%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
+      // gsap.fromTo(
+      //   '.terms-section-row',
+      //   { opacity: 0, y: 24 },
+      //   {
+      //     opacity: 1,
+      //     y: 0,
+      //     duration: 0.75,
+      //     stagger: 0.07,
+      //     ease: 'power3.out',
+      //     scrollTrigger: {
+      //       trigger: '.terms-section-row',
+      //       start: 'top 88%',
+      //       toggleActions: 'play none none none',
+      //     },
+      //   }
+      // )
     }, page)
 
     return () => ctx.revert()

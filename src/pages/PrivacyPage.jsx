@@ -67,22 +67,22 @@ export default function PrivacyPage() {
         )
       }
 
-      gsap.fromTo(
-        '.privacy-section-row',
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: '.privacy-section-row',
-            start: 'top 88%',
-            toggleActions: 'play none none none',
-          },
-        }
-      )
+      // gsap.fromTo(
+      //   '.privacy-section-row',
+      //   { opacity: 0, y: 24 },
+      //   {
+      //     opacity: 1,
+      //     y: 0,
+      //     duration: 0.75,
+      //     stagger: 0.07,
+      //     ease: 'power3.out',
+      //     scrollTrigger: {
+      //       trigger: '.privacy-section-row',
+      //       start: 'top 88%',
+      //       toggleActions: 'play none none none',
+      //     },
+      //   }
+      // )
     }, page)
 
     return () => ctx.revert()
