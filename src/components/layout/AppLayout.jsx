@@ -1,4 +1,4 @@
-import { useId, useRef, useLayoutEffect } from 'react'
+import { useId, useRef, useLayoutEffect, useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTheme } from '../../hooks/useTheme'
 import TransitionLink from '../transitions/TransitionLink'
@@ -88,14 +88,30 @@ const navItems = [
 export default function AppLayout({ children }) {
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
   
   const sidebarRef = useRef(null)
 
+  // Disable body scroll when mobile menu is open
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
+
   useLayoutEffect(() => {
+    // Skip GSAP timeline layout for mobile sidebar
+    if (window.innerWidth < 900) return
+
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.2 })
 
-      const logoEl = sidebarRef.current.querySelector('.brand-logo')
+      const logoEl = sidebarRef.current?.querySelector('.brand-logo')
       const startHeight = logoEl ? logoEl.offsetHeight : 74
 
       // 1. Fade IN the border/frame immediately
@@ -158,9 +174,10 @@ export default function AppLayout({ children }) {
 
   return (
     <div className="theme-stage relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
+      {/* DESKTOP SIDEBAR */}
       <aside 
         ref={sidebarRef}
-        className="pointer-events-none fixed left-[90px] top-1/2 z-40 flex w-[82px] -translate-y-1/2 flex-col items-center overflow-hidden bg-transparent max-[900px]:left-[24px] max-[900px]:w-[68px] max-[640px]:left-[14px] max-[640px]:w-[56px]"
+        className="pointer-events-none fixed left-[90px] top-1/2 z-40 hidden min-[900px]:flex w-[82px] -translate-y-1/2 flex-col items-center overflow-hidden bg-transparent"
       >
         <div className="sidebar-frame pointer-events-none absolute inset-0 z-[-1] rounded-[10px] border-[0.5px] border-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] opacity-0" />
 
@@ -168,7 +185,7 @@ export default function AppLayout({ children }) {
           <BrandMark />
         </div>
 
-        <nav className="pointer-events-auto my-auto flex flex-col gap-[30px] max-[900px]:gap-[20px] max-[640px]:gap-[16px]">
+        <nav className="pointer-events-auto my-auto flex flex-col gap-[30px]">
           {navItems.map((item) => {
             const isActive = location.pathname === item.to ||
               (item.to !== '/' && location.pathname.startsWith(item.to))
@@ -177,10 +194,10 @@ export default function AppLayout({ children }) {
               <div key={item.to} className="nav-item opacity-0 relative flex flex-col items-center gap-[7px]">
                 <TransitionLink
                   to={item.to}
-                  className={`theme-animate origin-center font-display rotate-180 uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] transition-all duration-300 max-[900px]:text-[0.84rem] max-[640px]:text-[0.72rem] ${
+                  className={`theme-animate origin-center font-display rotate-180 uppercase tracking-[0.1em] [writing-mode:vertical-rl] scale-x-[0.96] transition-all duration-300 text-[1.2rem] ${
                     isActive
-                      ? 'text-[var(--color-accent)] text-[1.2rem] scale-100'
-                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] text-[1.2rem] hover:text-[var(--color-fg)]'
+                      ? 'text-[var(--color-accent)] scale-100'
+                      : 'text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] hover:text-[var(--color-fg)]'
                   }`}
                 >
                   {item.label}
@@ -202,7 +219,7 @@ export default function AppLayout({ children }) {
           })}
         </nav>
 
-        <div className="sidebar-footer pointer-events-auto mb-2 flex flex-col items-center gap-[16px] opacity-0 max-[900px]:mb-0 max-[640px]:mb-0">
+        <div className="sidebar-footer pointer-events-auto mb-2 flex flex-col items-center gap-[16px] opacity-0">
           <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -214,7 +231,7 @@ export default function AppLayout({ children }) {
               strokeWidth="1.9"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] transition-colors duration-200 hover:text-[var(--color-accent)] max-[640px]:h-[16px] max-[640px]:w-[16px]"
+              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] transition-colors duration-200 hover:text-[var(--color-accent)]"
             >
               <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
             </svg>
@@ -231,7 +248,7 @@ export default function AppLayout({ children }) {
               strokeWidth="1.9"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] transition-colors duration-200 hover:text-[var(--color-accent)] max-[640px]:h-[16px] max-[640px]:w-[16px]"
+              className="theme-animate text-[color:color-mix(in_srgb,var(--color-fg)_88%,transparent)] transition-colors duration-200 hover:text-[var(--color-accent)]"
             >
               <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
@@ -239,14 +256,121 @@ export default function AppLayout({ children }) {
             </svg>
           </a>
 
-          <div className="theme-animate rounded-[0.24rem] border border-[color:color-mix(in_srgb,var(--color-fg)_32%,transparent)] px-[0.34rem] py-[0.16rem] font-display text-[0.89rem] leading-none text-[color:color-mix(in_srgb,var(--color-fg)_82%,transparent)] max-[640px]:text-[0.5rem]">
+          <div className="theme-animate rounded-[0.24rem] border border-[color:color-mix(in_srgb,var(--color-fg)_32%,transparent)] px-[0.34rem] py-[0.16rem] font-display text-[0.89rem] leading-none text-[color:color-mix(in_srgb,var(--color-fg)_82%,transparent)]">
             EN
           </div>
         </div>
       </aside>
 
+      {/* MOBILE HEADER */}
+      <header className="theme-animate fixed left-0 right-0 top-0 z-[60] flex h-[74px] items-center justify-between bg-[color-mix(in_srgb,var(--color-bg)_82%,transparent)] px-6 text-[var(--color-fg)] backdrop-blur-md border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] min-[900px]:hidden">
+        <TransitionLink to="/" className="font-display text-[1rem] leading-none tracking-widest text-[var(--color-fg)] uppercase">
+          OUT<span className="text-[var(--color-accent)]">FRAME</span>
+        </TransitionLink>
+
+        <div className="flex items-center gap-2">
+          {/* Theme Toggle Button for Mobile */}
+          <button
+            className="theme-animate grid h-[46px] w-[46px] cursor-pointer place-items-center text-[var(--color-fg)]"
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+          >
+            <ThemeIcon theme={theme} />
+          </button>
+
+          {/* Hamburger Menu Button */}
+          <button
+            className="theme-animate grid h-[46px] w-[46px] cursor-pointer place-items-center text-[var(--color-fg)]"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <line 
+                x1="3" y1="6" x2="21" y2="6" 
+                style={{ 
+                  transform: menuOpen ? 'rotate(45deg) translate(5px, 5px)' : 'none', 
+                  transformOrigin: 'center', 
+                  transition: 'transform 0.3s' 
+                }} 
+              />
+              <line 
+                x1="3" y1="12" x2="21" y2="12" 
+                style={{ 
+                  opacity: menuOpen ? 0 : 1, 
+                  transition: 'opacity 0.2s' 
+                }} 
+              />
+              <line 
+                x1="3" y1="18" x2="21" y2="18" 
+                style={{ 
+                  transform: menuOpen ? 'rotate(-45deg) translate(5px, -5px)' : 'none', 
+                  transformOrigin: 'center', 
+                  transition: 'transform 0.3s' 
+                }} 
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      {/* MOBILE FULLSCREEN MENU OVERLAY */}
+      <div 
+        className="theme-animate fixed inset-0 z-50 flex flex-col justify-between bg-[var(--color-bg)] text-[var(--color-fg)] px-8 pb-12 pt-28 transition-colors duration-700 min-[900px]:hidden"
+        style={{
+          transform: menuOpen ? 'translateY(0)' : 'translateY(-100%)',
+          transition: 'transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.75s ease',
+        }}
+      >
+        <nav className="mt-8 flex flex-col gap-6">
+          {navItems.map((item) => {
+            const isActive = location.pathname === item.to ||
+              (item.to !== '/' && location.pathname.startsWith(item.to))
+
+            return (
+              <TransitionLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMenuOpen(false)}
+                className={`font-display text-[clamp(2.5rem,6vw,4rem)] uppercase tracking-tight leading-none transition-colors duration-300 ${
+                  isActive 
+                    ? 'text-[var(--color-accent)]' 
+                    : 'text-[color:color-mix(in_srgb,var(--color-fg)_72%,transparent)] hover:text-[var(--color-fg)]'
+                }`}
+              >
+                {item.label}
+              </TransitionLink>
+            )
+          })}
+        </nav>
+
+        <div className="flex flex-col gap-6 border-t border-[var(--color-line)] pt-8">
+          <div className="flex items-center gap-6">
+            <a 
+              href="https://wa.me/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="font-display text-xs uppercase tracking-widest text-[color:color-mix(in_srgb,var(--color-fg)_72%,transparent)] hover:text-[var(--color-accent)] transition-colors duration-300"
+            >
+              WhatsApp
+            </a>
+            <a 
+              href="https://instagram.com/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="font-display text-xs uppercase tracking-widest text-[color:color-mix(in_srgb,var(--color-fg)_72%,transparent)] hover:text-[var(--color-accent)] transition-colors duration-300"
+            >
+              Instagram
+            </a>
+          </div>
+          <span className="font-mono text-[9px] tracking-wider text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)]">
+            © 2026 OUTFRAME Corp®
+          </span>
+        </div>
+      </div>
+
+      {/* DESKTOP FIXED THEME TOGGLE */}
       <button
-        className="theme-animate fixed right-[30px] top-[30px] z-[60] mt-12 grid h-[50px] w-[50px] cursor-pointer place-items-center text-[var(--color-fg)] max-[640px]:right-[16px] max-[640px]:top-[16px] max-[640px]:h-[46px] max-[640px]:w-[46px]"
+        className="theme-animate fixed right-[30px] top-[30px] z-[60] mt-12 hidden min-[900px]:grid h-[50px] w-[50px] cursor-pointer place-items-center text-[var(--color-fg)]"
         onClick={toggleTheme}
         aria-label="Toggle theme"
       >
@@ -254,7 +378,7 @@ export default function AppLayout({ children }) {
       </button>
 
       <main className="relative min-h-screen">
-        <div className="relative min-h-screen pl-[126px] max-[900px]:pl-[94px] max-[640px]:pl-[66px]">
+        <div className="relative min-h-screen pl-[126px] max-[900px]:pl-0 max-[900px]:pt-[74px]">
           {children}
         </div>
       </main>

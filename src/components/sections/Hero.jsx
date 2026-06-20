@@ -182,10 +182,22 @@ export default function Hero() {
   }, [])
 
   return (
-    <section id="home" className="relative flex min-h-screen items-center overflow-hidden">
+    <section id="home" className="relative flex min-h-screen max-[900px]:min-h-[70svh] items-center overflow-hidden">
+      {/* Background Grid */}
+      <div 
+        className="absolute inset-0 z-0 opacity-40 dark:opacity-20 pointer-events-none"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, color-mix(in_srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+            linear-gradient(to bottom, color-mix(in_srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+        }}
+      />
+
       <HeroBlob />
 
-      <div className="relative z-2 w-full px-[clamp(2rem,4vw,4rem)] py-24 pl-[clamp(25.5rem,18.5vw,18.5rem)] max-[900px]:pl-[clamp(5.25rem,8vw,6.8rem)] max-[640px]:px-4 max-[640px]:pl-[1.4rem]">
+      <div className="relative z-2 w-full py-24 max-[900px]:py-12 px-[clamp(2rem,4vw,4rem)] pl-[clamp(25.5rem,18.5vw,18.5rem)] max-[900px]:pl-[clamp(4.8rem,5vw,5rem)] max-[900px]:pr-[clamp(1.5rem,5vw,5rem)]">
         <div className="mt-[2.8vh] w-full max-w-280 max-[640px]:mt-0">
           <span 
             ref={subTagRef}
@@ -202,7 +214,7 @@ export default function Hero() {
               />
               <h1 
                 ref={headingGroupRef}
-                className="theme-animate m-0 font-display text-[clamp(5.9rem,8.7vw,9.4rem)] leading-[0.9] tracking-[-0.04em] max-[900px]:text-[clamp(3.8rem,10vw,6.4rem)] will-change-opacity"
+                className="theme-animate m-0 font-display text-[clamp(5.9rem,8.7vw,9.4rem)] leading-[0.9] tracking-[-0.04em] max-[900px]:text-[clamp(4.5rem,9.5vw,5.5rem)] max-[640px]:text-[clamp(4.2rem,9.5vw,3.2rem)] will-change-opacity"
               >
                 OUTFRAME
               </h1>
@@ -217,7 +229,7 @@ export default function Hero() {
           <div className="mt-[-0.1rem]">
             <div 
               ref={containerRef} 
-              className="relative inline-flex items-center gap-3 px-6 py-[0.18em] min-h-[clamp(6.2rem,8.4vw,8.6rem)] overflow-hidden will-change-[width] max-[900px]:min-h-[clamp(4.2rem,9vw,6.2rem)]"
+              className="relative inline-flex items-center gap-3 px-6 py-[0.18em] min-h-[clamp(6.2rem,8.4vw,8.6rem)] overflow-hidden will-change-[width] max-[900px]:min-h-[clamp(4.2rem,9vw,6.2rem)] max-[640px]:min-h-[clamp(3rem,8vw,4rem)] max-[640px]:px-4"
             >
               <div
                 ref={overlayRef}
@@ -225,20 +237,20 @@ export default function Hero() {
               />
 
               <div ref={textGroupRef} className="relative z-[2] flex items-center gap-3 overflow-visible will-change-opacity">
-                <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[1.08] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.05em]">
+                <div className="theme-animate font-display text-[clamp(4rem,5vw,5.9rem)] leading-[1.08] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)] translate-y-[-0.05em] max-[900px]:text-[clamp(2.5rem,6vw,4rem)] max-[640px]:text-[clamp(1.8rem,6.5vw,2.4rem)]">
                   +
                 </div>
 
                 <span 
                   ref={textSpanRef} 
-                  className="theme-animate block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:whitespace-normal"
+                  className="theme-animate block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:text-[clamp(2rem,7vw,2.5rem)]"
                 />
               </div>
             </div>
 
             <span
               ref={measureRef}
-              className="pointer-events-none absolute left-0 top-0 block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] opacity-0 invisible"
+              className="pointer-events-none absolute left-0 top-0 block whitespace-nowrap pb-[0.12em] font-display text-[clamp(4.8rem,6.4vw,7.1rem)] leading-[1.12] tracking-[-0.035em] max-[900px]:text-[clamp(3rem,8vw,5rem)] max-[640px]:text-[clamp(1.8rem,7vw,2.5rem)] opacity-0 invisible"
               aria-hidden="true"
             />
           </div>

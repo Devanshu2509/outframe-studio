@@ -134,9 +134,13 @@ export default function ServicesPage() {
  useLayoutEffect(() => {
     const page = pageRef.current
     const cards = cardsRef.current.filter(Boolean)
-    cards.forEach((card, i) => {
-      gsap.set(card, { yPercent: i === 0 ? 0 : 100, zIndex: i })
-    })
+    if (window.innerWidth < 900) {
+      gsap.set(cards, { clearProps: 'all' })
+    } else {
+      cards.forEach((card, i) => {
+        gsap.set(card, { yPercent: i === 0 ? 0 : 100, zIndex: i })
+      })
+    }
 
     const heroItems = heroRef.current?.querySelectorAll('[data-hero-item]')
     if (!heroItems?.length) return
@@ -160,7 +164,7 @@ export default function ServicesPage() {
   }, [])
 
   useLayoutEffect(() => {
-    if (isTransitioning) return
+    if (isTransitioning || window.innerWidth < 900) return
 
     const page = pageRef.current
     const stack = stackRef.current
@@ -267,18 +271,18 @@ export default function ServicesPage() {
         </section>
       </div>
 
-      <section ref={stackRef} className="relative z-10 h-screen w-screen max-w-none -ml-[126px] max-[900px]:-ml-[94px] max-[640px]:-ml-[66px] overflow-hidden">
+      <section ref={stackRef} className="relative z-10 h-screen w-screen max-w-none -ml-[126px] overflow-hidden max-[900px]:ml-0 max-[900px]:w-full max-[900px]:h-auto max-[900px]:overflow-visible max-[900px]:flex max-[900px]:flex-col max-[900px]:gap-16 max-[900px]:py-10">
         {serviceList.map((service, index) => (
           <article
             key={service.num}
             ref={(el) => (cardsRef.current[index] = el)}
-            className={`theme-animate absolute inset-0 flex h-full w-full flex-col justify-center bg-[var(--color-bg)] will-change-transform ${
+            className={`theme-animate absolute inset-0 flex h-full w-full flex-col justify-center bg-[var(--color-bg)] will-change-transform max-[900px]:relative max-[900px]:inset-auto max-[900px]:h-auto max-[900px]:w-full max-[900px]:py-8 max-[900px]:justify-start ${
               index > 0
-                ? 'border-t border-[color:color-mix(in_srgb,var(--color-fg)_10%,transparent)] shadow-[0_-20px_50px_rgba(0,0,0,0.12)]'
+                ? 'border-t border-[color:color-mix(in_srgb,var(--color-fg)_10%,transparent)] shadow-[0_-20px_50px_rgba(0,0,0,0.12)] max-[900px]:shadow-none'
                 : ''
             }`}
           >
-            <div className="mx-auto w-full max-w-[1600px] pl-[calc(126px+clamp(1.5rem,5vw,5rem))] max-[900px]:pl-[calc(94px+clamp(1.5rem,5vw,5rem))] max-[640px]:pl-[calc(66px+clamp(1.5rem,5vw,5rem))] pr-[clamp(1.5rem,5vw,5rem)]">
+            <div className="mx-auto w-full max-w-[1600px] pl-[calc(126px+clamp(1.5rem,5vw,5rem))] max-[900px]:pl-[clamp(1.5rem,5vw,5rem)] pr-[clamp(1.5rem,5vw,5rem)]">
               <div className="mb-8 flex w-full flex-col md:mb-12">
                 <div className="theme-animate mb-4 flex items-center gap-6">
                   <span className="theme-animate font-mono text-[11px] font-semibold tracking-[0.2em] text-[var(--color-accent)]">

@@ -105,7 +105,7 @@ export default function Footer() {
   return (
     <footer 
       ref={footerRef}
-      className="theme-animate relative flex min-h-[100svh] w-[calc(100%+126px)] ml-[-126px] max-[900px]:w-[calc(100%+94px)] max-[900px]:ml-[-94px] max-[640px]:w-[calc(100%+66px)] max-[640px]:ml-[-66px] flex-col justify-between overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)] pt-24 pb-4 transition-colors duration-700"
+      className="theme-animate relative flex min-h-[100svh] w-[calc(100%+126px)] ml-[-126px] max-[900px]:w-full max-[900px]:ml-0 flex-col justify-between overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)] pt-24 pb-4 transition-colors duration-700"
     >
       {/* BACKGROUND IMAGE & GRADIENTS */}
       <div className="absolute inset-0 z-0 pointer-events-none">
@@ -119,7 +119,7 @@ export default function Footer() {
       </div>
 
       {/* TOP CTA SECTION */}
-      <div ref={ctaRef} className="relative z-10 flex flex-col items-center justify-start text-center pt-12 pl-[126px] pr-8 max-[900px]:pl-[94px] max-[900px]:pr-6 max-[640px]:pl-[66px] max-[640px]:pr-4 max-[900px]:pt-0">
+      <div ref={ctaRef} className="relative z-10 flex flex-col items-center justify-start text-center pt-12 pl-[126px] pr-8 max-[900px]:pl-6 max-[900px]:pr-6 max-[900px]:pt-0">
         <h2 
           className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-none tracking-tight uppercase"
           style={{ textShadow: '0 0 40px color-mix(in_srgb, var(--color-fg) 20%, transparent)' }}
@@ -200,7 +200,7 @@ export default function Footer() {
         </div>
 
         {/* legal strip */}
-        <div className="relative z-20 mt-4 flex items-center justify-between px-8 pl-[126px] max-[900px]:pl-[94px] max-[640px]:pl-[66px] text-[10px] font-mono uppercase tracking-widest text-[var(--color-fg)]/50">
+        <div className="relative z-20 mt-4 flex items-center justify-between px-8 pl-[126px] max-[900px]:pl-8 text-[10px] font-mono uppercase tracking-widest text-[var(--color-fg)]/50">
           <div className="flex items-center gap-2">
             <div className="flex gap-1">
               {[...Array(12)].map((_, i) => (

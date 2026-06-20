@@ -73,7 +73,7 @@ export default function CasesPage() {
           ScrollTrigger.batch(mobilePanels, {
             start: 'top 90%',
             once: true,
-            onEnter: (batch) =>
+            onEnter: (batch) => {
               gsap.fromTo(
                 batch,
                 { opacity: 0, y: 18 },
@@ -85,7 +85,22 @@ export default function CasesPage() {
                   ease: 'power3.out',
                   clearProps: 'opacity,transform',
                 }
-              ),
+              )
+
+              // Reveal the red overlays
+              batch.forEach(panel => {
+                const overlay = panel.querySelector('[data-panel-overlay]')
+                if (overlay) {
+                  gsap.set(overlay, { scaleX: 1, transformOrigin: 'left center' })
+                  gsap.to(overlay, {
+                    scaleX: 0,
+                    duration: 1.08,
+                    ease: 'power2.inOut',
+                    delay: 0.1,
+                  })
+                }
+              })
+            }
           })
         }
       })
@@ -326,6 +341,12 @@ export default function CasesPage() {
                       alt={project.title}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                     />
+                    
+                    <div
+                      data-panel-overlay
+                      className="theme-animate pointer-events-none absolute inset-0 z-20 origin-left bg-[var(--color-accent)] will-change-transform"
+                    />
+
                     <div className="theme-animate absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_srgb,black_46%,transparent),transparent_62%)]" />
 
                     <div className="theme-animate absolute left-4 top-4 font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)]">

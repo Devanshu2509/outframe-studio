@@ -20,31 +20,37 @@ const PIVOT = [103, -2]
 const SCALE = 0.78
 
 // Build the full SVG path string for a 360-degree circle.
-function buildPath(t) {
+function buildPath(t, resolution) {
   const rotAngle = t * 0.04; // Slower, elegant rotation
   const pts = [];
-  const RESOLUTION = 90; 
+  const isMobile = resolution < 60;
   
-  for (let i = 0; i < RESOLUTION; i++) {
-    const thetaLocal = (i / RESOLUTION) * 2 * Math.PI;
+  for (let i = 0; i < resolution; i++) {
+    const thetaLocal = (i / resolution) * 2 * Math.PI;
     const thetaPhysical = thetaLocal + rotAngle;
     
     const baseR = (61.5 - 13.5 * Math.sin(thetaPhysical - Math.PI * 0.92)) * SCALE;
     
-    // Smoother frequencies, slower movement so it "morphs" gently
-    const noise = (
-      Math.sin(thetaLocal * 21 + t * 0.8) * 1.8 +
-      Math.sin(thetaLocal * 37 - t * 1.1) * 0.9 +
-      Math.cos(thetaLocal * 53 + t * 1.4) * 0.5
-    ) * SCALE;
+    let noise;
+    if (isMobile) {
+      // Cheaper and smoother calculation for mobile
+      noise = (
+        Math.sin(thetaLocal * 3 + t * 0.4) * 4.5 +
+        Math.cos(thetaLocal * 5 - t * 0.3) * 2.5 +
+        Math.sin(thetaLocal * 12 + t * 0.8) * 1.2
+      ) * SCALE;
+    } else {
+      // Full detail noise for desktop
+      noise = (
+        Math.sin(thetaLocal * 21 + t * 0.8) * 1.8 +
+        Math.sin(thetaLocal * 37 - t * 1.1) * 0.9 +
+        Math.cos(thetaLocal * 53 + t * 1.4) * 0.5 +
+        Math.sin(thetaLocal * 3 + t * 0.4) * 4.5 +
+        Math.cos(thetaLocal * 5 - t * 0.3) * 2.5
+      ) * SCALE;
+    }
     
-    // Complex dual-warp for a more organic, uneven footprint
-    const warp = (
-      Math.sin(thetaLocal * 3 + t * 0.4) * 4.5 +
-      Math.cos(thetaLocal * 5 - t * 0.3) * 2.5
-    ) * SCALE;
-    
-    const finalR = baseR + noise + warp;
+    const finalR = baseR + noise;
 
     pts.push([
       PIVOT[0] + finalR * Math.cos(thetaPhysical),
@@ -54,10 +60,10 @@ function buildPath(t) {
 
   // Use Quad Beziers (Q) through midpoints. 
   // This turns chaotic noise into beautifully smooth organic ripples.
-  let d = `M ${(pts[0][0] + pts[RESOLUTION-1][0])/2} ${(pts[0][1] + pts[RESOLUTION-1][1])/2}`;
-  for (let i = 0; i < RESOLUTION; i++) {
+  let d = `M ${(pts[0][0] + pts[resolution-1][0])/2} ${(pts[0][1] + pts[resolution-1][1])/2}`;
+  for (let i = 0; i < resolution; i++) {
     const p1 = pts[i];
-    const p2 = pts[(i + 1) % RESOLUTION];
+    const p2 = pts[(i + 1) % resolution];
     const mid = [ (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 ];
     d += ` Q ${p1[0]} ${p1[1]} ${mid[0]} ${mid[1]}`;
   }
@@ -71,6 +77,17 @@ export default function HeroScene() {
   const darkPathRef  = useRef(null)
   const [isDark, setIsDark] = useState(false)
   const [isTransitioning, setIsTransitioning] = useState(false)
+  const [resolution, setResolution] = useState(80)
+
+  // ── Scale resolution and detect mobile device size ──────────────────────────
+  useEffect(() => {
+    const handleResize = () => {
+      setResolution(window.innerWidth < 768 ? 40 : 80)
+    }
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
   // ── Watch data-theme attribute on <html> ───────────────────────────────────
   useEffect(() => {
@@ -99,10 +116,18 @@ export default function HeroScene() {
     const darkEl  = darkPathRef.current
     if (!lightEl || !darkEl) return
 
+    // Set initial static shape immediately for mobile and fast paint
+    const initialD = buildPath(0, resolution)
+    lightEl.setAttribute('d', initialD)
+    darkEl.setAttribute('d', initialD)
+
+    // Skip frame loop on mobile sizes to conserve CPU
+    if (window.innerWidth < 900) return
+
     let rafId
 
     const frame = (ts) => {
-      const d = buildPath(ts * 0.001)
+      const d = buildPath(ts * 0.001, resolution)
       if (isDark || isTransitioning) {
         darkEl.setAttribute('d', d)
       }
@@ -114,7 +139,9 @@ export default function HeroScene() {
 
     rafId = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(rafId)
-  }, [isDark, isTransitioning])
+  }, [isDark, isTransitioning, resolution])
+
+  const isMobileSize = resolution < 60;
 
   return (
     <svg
@@ -171,7 +198,7 @@ export default function HeroScene() {
       <path
         ref={darkPathRef}
         fill="url(#blob-dark)"
-        filter="url(#dark-bloom)"
+        filter={isMobileSize ? "none" : "url(#dark-bloom)"}
         style={{
           opacity: isDark ? 1 : 0,
           visibility: !isDark && !isTransitioning ? 'hidden' : 'visible',

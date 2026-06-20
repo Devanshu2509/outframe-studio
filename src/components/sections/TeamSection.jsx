@@ -142,10 +142,11 @@ export default function TeamSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="section-shell section-shell--flush">
+    <section ref={sectionRef} className="section-shell section-shell--flush max-[999px]:px-[clamp(1.5rem,5vw,5rem)] max-[999px]:py-16">
+      {/* HEADER */}
       <div
         ref={headerRef}
-        className="team-header pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center"
+        className="team-header pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center max-[999px]:relative max-[999px]:h-auto max-[999px]:inset-auto max-[999px]:py-8 max-[999px]:mb-10"
       >
         <div className="eyebrow">
           <div className="eyebrow-mark">
@@ -161,13 +162,10 @@ export default function TeamSection() {
           <br />
           <span className="text-[var(--color-accent)]">Behind</span>
         </h2>
-
-        {/* <p className="max-w-[34rem] text-[clamp(0.9rem,0.95vw,1rem)] font-medium uppercase tracking-[0.04em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
-          The team shaping brand systems, digital products, and immersive web experiences.
-        </p> */}
       </div>
 
-      <div className="relative z-1 [perspective:1200px] transform-3d">
+      {/* DESKTOP GRID LAYOUT */}
+      <div className="relative z-1 [perspective:1200px] transform-3d hidden min-[1000px]:block">
         {gridLayout.map((row, rowIndex) => (
           <div key={rowIndex} className="flex w-full">
             {row.map((imageIndex, colIndex) => {
@@ -215,6 +213,42 @@ export default function TeamSection() {
               )
             })}
           </div>
+        ))}
+      </div>
+
+      {/* MOBILE GRID LAYOUT */}
+      <div className="relative z-1 grid grid-cols-2 gap-4 min-[1000px]:hidden">
+        {teamMembers.map((member) => (
+          <article
+            key={member.id}
+            ref={(el) => {
+              if (el) imageRefs.current[member.id - 1] = el
+            }}
+            className="team-card theme-animate relative aspect-square w-full overflow-hidden bg-(--color-bg) rounded-sm"
+          >
+            <img
+              src={member.image}
+              alt={member.name}
+              loading="lazy"
+              decoding="async"
+              className="block h-full w-full object-cover saturate-[.22] brightness-[.9] contrast-[1.04]"
+            />
+
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.04),transparent_34%,transparent_58%,rgba(0,0,0,0.76))]" />
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 p-4">
+              <div className="theme-animate h-px w-10 bg-(--color-accent)" />
+              <div className="absolute h-[6px] w-6 bg-(--color-accent) [clip-path:polygon(0_0px,100%_-1px,calc(100%_-_4px)_100%,4px_100%)]" />
+
+              <h3 className="pl-6 m-0 mt-2 font-display text-[0.94rem] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white">
+                {member.name}
+              </h3>
+
+              <p className="mt-1 m-0 text-[8px] font-semibold uppercase tracking-[0.18em] text-white/68">
+                {member.role}
+              </p>
+            </div>
+          </article>
         ))}
       </div>
     </section>
