@@ -162,19 +162,19 @@ export default function Footer() {
           ref={giantTextRef}
         >
           <h1 
-            className="font-display text-[21.5vw] font-black uppercase leading-[0.72] tracking-[-0.04em] text-[var(--color-accent)] transition-all duration-700 whitespace-nowrap"
+            className="font-display text-[22.5vw] font-black uppercase leading-[0.5] tracking-[-0.04em] text-[var(--color-accent)] transition-all duration-700 whitespace-nowrap opacity-60"
             style={{
               textShadow: `
-                0px 1px 0px #7a0000,
-                0px 2px 0px #7a0000,
-                0px 3px 0px #7a0000,
-                0px 4px 0px #7a0000,
-                0px 5px 0px #7a0000,
-                0px 6px 0px #7a0000,
-                0px 7px 0px #7a0000,
-                0px 8px 0px #7a0000,
-                0px 9px 0px #7a0000,
-                0px 10px 0px #7a0000,
+                0px 1px 0px #7b0e0eff,
+                0px 2px 0px #7b0e0eff,
+                0px 3px 0px #7b0e0eff,
+                0px 4px 0px #7b0e0eff,
+                0px 5px 0px #7b0e0eff,
+                0px 6px 0px #7b0e0eff,
+                0px 7px 0px #7b0e0eff,
+                0px 8px 0px #7b0e0eff,
+                0px 9px 0px #7b0e0eff,
+                0px 10px 0px #7b0e0eff,
                 0px 11px 0px #610000,
                 0px 12px 0px #610000,
                 0px 13px 0px #610000,

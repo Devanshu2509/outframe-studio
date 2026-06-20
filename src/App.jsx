@@ -13,7 +13,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import { PageTransitionProvider } from './components/transitions/PageTransitionProvider'
 import TransitionOverlay from './components/transitions/TransitionOverlay'
 import PageShell from './components/transitions/PageShell'
-import Preloader from './components/ui/Preloader'
+import Preloader2 from './components/ui/Preloader2'
 
 function AppRoutes() {
   const [appMounted, setAppMounted] = useState(false)
@@ -22,7 +22,7 @@ function AppRoutes() {
   return (
     <>
       {preloaderActive && (
-        <Preloader 
+        <Preloader2 
           onExitStart={() => setAppMounted(true)}
           onComplete={() => setPreloaderActive(false)} 
         />

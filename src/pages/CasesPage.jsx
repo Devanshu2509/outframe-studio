@@ -192,7 +192,7 @@ export default function CasesPage() {
 
               <h1
                 data-hero-item
-                className="theme-animate m-0 max-w-[10ch] font-display text-[clamp(4rem,7.5vw,8.2rem)] uppercase leading-[0.82] tracking-[-0.06em]"
+                className="theme-animate m-0 max-w-[10ch] font-display text-[clamp(4rem,7.5vw,8.2rem)] uppercase leading-[0.82] tracking-[-0.025em]"
               >
                 Cases
                 <br />
@@ -313,7 +313,7 @@ export default function CasesPage() {
                       Case Study
                     </div>
 
-                    <h2 className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(2.2rem,4.2vw,4.8rem)] uppercase leading-[0.86] tracking-[-0.055em]">
+                    <h2 className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(2.2rem,4.2vw,4.8rem)] uppercase leading-[0.86] ">
                       {project.title}
                     </h2>
 
@@ -332,6 +332,8 @@ export default function CasesPage() {
         </div>
       </section>
 
+
+      {/* MOBILE VIEW */}
       <div className="mx-auto block w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)] lg:hidden">
         <section className="theme-animate bg-[var(--color-bg)] pb-20 pt-8 text-[var(--color-fg)]">
           <div className="grid grid-cols-1 gap-10">

@@ -11,26 +11,30 @@ const words = [
 
 function HeroBlob() {
   return (
-    <div className="hero-canvas pointer-events-none absolute inset-0 z-0">
-      <div className="absolute right-[-10%] top-[-10%] h-[120%] w-[52%] opacity-[0.96] max-[900px]:right-[-18%] max-[900px]:top-[-4%] max-[900px]:h-[108%] max-[900px]:w-[68%]">
-        <HeroScene />
-      </div>
+    <div className="hero-canvas pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <HeroScene />
+
       <div
-        className="theme-animate absolute inset-y-0 right-[-2%] w-[40%] opacity-[0.08] dark:opacity-[0.16]"
+        className="theme-animate absolute inset-y-0 right-0 w-[28%] opacity-[0.04] dark:opacity-[0.1]"
         style={{
-          background: 'linear-gradient(90deg, rgba(0,0,0,0.06) 0%, rgba(0,0,0,0.025) 42%, rgba(0,0,0,0) 100%)',
+          background:
+            'linear-gradient(90deg, rgba(0,0,0,0.045) 0%, rgba(0,0,0,0.02) 42%, rgba(0,0,0,0) 100%)',
         }}
       />
+
       <div
-        className="theme-animate absolute right-[-8%] top-[-10%] h-[88%] w-[58%] opacity-[0.14] dark:opacity-[0.3]"
+        className="theme-animate absolute right-[-8%] top-[-6%] h-[72%] w-[42%] opacity-[0.08] dark:opacity-[0.18]"
         style={{
-          background: 'radial-gradient(circle at 68% 18%, rgba(255,120,120,0.12), transparent 0 20%), radial-gradient(circle at 76% 36%, rgba(255,90,90,0.08), transparent 0 24%), radial-gradient(circle at 78% 62%, rgba(255,80,80,0.06), transparent 0 28%)',
-          filter: 'blur(10px)',
+          background:
+            'radial-gradient(circle at 62% 22%, rgba(255,90,90,0.1), transparent 0 22%), radial-gradient(circle at 70% 40%, rgba(255,70,70,0.06), transparent 0 26%)',
+          filter: 'blur(16px)',
         }}
       />
     </div>
   )
 }
+
+
 
 export default function Hero() {
   const headingGroupRef = useRef(null)

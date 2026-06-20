@@ -152,7 +152,7 @@ export default function AboutPage() {
 
                   <h1
                     data-hero-item
-                    className="m-0 max-w-[10ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.055em] text-[var(--color-fg)]"
+                    className="m-0 max-w-[10ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.025em] text-[var(--color-fg)]"
                   >
                     Beyond The
                     <br />
@@ -166,7 +166,7 @@ export default function AboutPage() {
                       <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
                         Studio
                       </span>
-                      <span className="font-display text-[clamp(1.15rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
+                      <span className="font-display text-[clamp(1.15rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[0.02em] text-[var(--color-accent)]">
                         Since 2021
                       </span>
                     </div>

@@ -245,7 +245,7 @@ export default function ServicesPage() {
 
               <h1
                 data-hero-item
-                className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(3.4rem,6.2vw,6.8rem)] uppercase leading-[0.86] tracking-[-0.05em] text-[var(--color-fg)]"
+                className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(3.4rem,6.2vw,6.8rem)] uppercase leading-[0.86] tracking-[-0.025em] text-[var(--color-fg)]"
               >
                 Strategy.
                 <br />

@@ -161,7 +161,7 @@ export default function TeamSection() {
           </span>
         </div>
 
-        <h2 className="m-0 font-display text-[clamp(3rem,7vw,7.5rem)] font-black uppercase leading-[0.92] tracking-[-0.04em] text-[var(--color-fg)]">
+        <h2 className="m-0 font-display text-[clamp(3rem,7vw,7.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-[var(--color-fg)]">
           People
           <br />
           <span className="text-[var(--color-accent)]">Behind</span>

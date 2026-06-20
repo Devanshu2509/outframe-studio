@@ -83,7 +83,7 @@ export default function ContactPage() {
 
                 <h1
                   data-hero-item
-                  className="m-0 max-w-[9ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.055em] text-[var(--color-fg)]"
+                  className="m-0 max-w-[9ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.015em] text-[var(--color-fg)]"
                 >
                   Start A
                   <br />

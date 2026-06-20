@@ -301,7 +301,7 @@ export default function CaseStudyPage() {
 
               <h1
                 data-hero-item
-                className="m-0 max-w-6xl font-display text-[clamp(3.5rem,8vw,8.6rem)] uppercase leading-[0.8] tracking-[-0.065em]"
+                className="m-0 max-w-6xl font-display text-[clamp(3.5rem,8vw,8.6rem)] uppercase leading-[0.8] tracking-[-0.015em]"
               >
                 {project.title}
               </h1>
@@ -453,7 +453,7 @@ export default function CaseStudyPage() {
                               <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
                                 {frame.label}
                               </div>
-                              <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.045em]">
+                              <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                                 {frame.title}
                               </h2>
                               <p className="mt-5 max-w-[28rem] font-sans text-[1rem] font-medium leading-[1.92] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
@@ -469,7 +469,7 @@ export default function CaseStudyPage() {
                               <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
                                 {frame.label}
                               </div>
-                              <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.045em]">
+                              <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                                 {frame.title}
                               </h2>
                               <p className="mt-5 max-w-[28rem] font-sans text-[1rem] font-medium leading-[1.92] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
@@ -508,7 +508,7 @@ export default function CaseStudyPage() {
                             <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
                               {frame.label}
                             </div>
-                            <h2 className="m-0 max-w-[11ch] font-display text-[clamp(2.1rem,4.2vw,4.4rem)] uppercase leading-[0.88] tracking-[-0.045em]">
+                            <h2 className="m-0 max-w-[11ch] font-display text-[clamp(2.1rem,4.2vw,4.4rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                               {frame.title}
                             </h2>
                             <p className="mt-5 max-w-[40rem] font-sans text-[clamp(1rem,1.05vw,1.06rem)] font-medium leading-[1.95] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
@@ -529,7 +529,7 @@ export default function CaseStudyPage() {
                             <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
                               {frame.label}
                             </div>
-                            <h2 className="m-0 max-w-[11ch] font-display text-[clamp(2.1rem,4.2vw,4.4rem)] uppercase leading-[0.88] tracking-[-0.045em]">
+                            <h2 className="m-0 max-w-[11ch] font-display text-[clamp(2.1rem,4.2vw,4.4rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                               {frame.title}
                             </h2>
                             <p className="mt-5 max-w-[40rem] font-sans text-[clamp(1rem,1.05vw,1.06rem)] font-medium leading-[1.95] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
