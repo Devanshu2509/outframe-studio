@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const gridLayout = [
-  [1, null,null , 2],
+  [1, null, null, 2],
   [null, 3, null, null],
   [4, null, null, 5],
   [null, 6, 7, null],
@@ -47,7 +47,8 @@ const motionPresets = [
 export default function TeamSection() {
   const sectionRef = useRef(null)
   const headerRef = useRef(null)
-  const imageRefs = useRef([])
+  const desktopRefs = useRef([])
+  const mobileRefs = useRef([])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -59,7 +60,7 @@ export default function TeamSection() {
 
     mm.add('(min-width: 1000px)', () => {
       const ctx = gsap.context(() => {
-        const cards = imageRefs.current.filter(Boolean)
+        const cards = desktopRefs.current.filter(Boolean)
 
         gsap.set(cards, {
           autoAlpha: 0,
@@ -79,45 +80,44 @@ export default function TeamSection() {
         cards.forEach((card, index) => {
           const motion = motionPresets[index % motionPresets.length]
 
-          gsap
-            .timeline({
-              scrollTrigger: {
-                trigger: card,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 1.45,
-                invalidateOnRefresh: true,
-              },
-            })
-            .fromTo(
-              card,
-              {
-                yPercent: motion.yStart,
-                scale: motion.sStart,
-                autoAlpha: 0,
-                transformPerspective: 1200,
-                rotationX: motion.rotXStart,
-                z: motion.zStart,
-              },
-              {
-                yPercent: 0,
-                scale: motion.sMid,
-                autoAlpha: 1,
-                rotationX: 0,
-                z: 0,
-                ease: 'none',
-                duration: 0.54,
-              }
-            )
-            .to(card, {
-              yPercent: motion.yEnd,
-              scale: motion.sEnd,
+          gsap.timeline({
+            scrollTrigger: {
+              trigger: card,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.45,
+              invalidateOnRefresh: true,
+            },
+          })
+          .fromTo(
+            card,
+            {
+              yPercent: motion.yStart,
+              scale: motion.sStart,
               autoAlpha: 0,
-              rotationX: motion.rotXEnd,
-              z: motion.zEnd,
+              transformPerspective: 1200,
+              rotationX: motion.rotXStart,
+              z: motion.zStart,
+            },
+            {
+              yPercent: 0,
+              scale: motion.sMid,
+              autoAlpha: 1,
+              rotationX: 0,
+              z: 0,
               ease: 'none',
-              duration: 0.46,
-            })
+              duration: 0.54,
+            }
+          )
+          .to(card, {
+            yPercent: motion.yEnd,
+            scale: motion.sEnd,
+            autoAlpha: 0,
+            rotationX: motion.rotXEnd,
+            z: motion.zEnd,
+            ease: 'none',
+            duration: 0.46,
+          })
         })
 
         ScrollTrigger.refresh()
@@ -128,10 +128,26 @@ export default function TeamSection() {
 
     mm.add('(max-width: 999px)', () => {
       const ctx = gsap.context(() => {
-        const cards = imageRefs.current.filter(Boolean)
+        const cards = mobileRefs.current.filter(Boolean)
+
         gsap.set(cards, {
           clearProps: 'all',
+          autoAlpha: 0,
+          y: 24,
+        })
+
+        gsap.to(cards, {
           autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: 'power2.out',
+          stagger: 0.06,
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 75%',
+            end: 'top 35%',
+            toggleActions: 'play none none none',
+          },
         })
       }, section)
 
@@ -142,8 +158,10 @@ export default function TeamSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} className="section-shell section-shell--flush max-[999px]:px-[clamp(1.5rem,5vw,5rem)] max-[999px]:py-16">
-      {/* HEADER */}
+    <section
+      ref={sectionRef}
+      className="section-shell section-shell--flush max-[999px]:px-[clamp(1.5rem,5vw,5rem)] max-[999px]:py-16"
+    >
       <div
         ref={headerRef}
         className="team-header pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center max-[999px]:relative max-[999px]:h-auto max-[999px]:inset-auto max-[999px]:py-8 max-[999px]:mb-10"
@@ -153,7 +171,6 @@ export default function TeamSection() {
             <div className="eyebrow-line" />
             <div className="eyebrow-notch" />
           </div>
-
           <span className="eyebrow-text">03 — The Studio</span>
         </div>
 
@@ -164,7 +181,6 @@ export default function TeamSection() {
         </h2>
       </div>
 
-      {/* DESKTOP GRID LAYOUT */}
       <div className="relative z-1 [perspective:1200px] transform-3d hidden min-[1000px]:block">
         {gridLayout.map((row, rowIndex) => (
           <div key={rowIndex} className="flex w-full">
@@ -179,7 +195,7 @@ export default function TeamSection() {
                   {member && (
                     <article
                       ref={(el) => {
-                        if (el) imageRefs.current[member.id - 1] = el
+                        if (el) desktopRefs.current[member.id - 1] = el
                       }}
                       className={`team-card theme-animate relative h-full w-full overflow-hidden bg-(--color-bg) will-change-transform backface-hidden transform-3d ${
                         member.origin === 'right' ? 'origin-[100%_50%]' : 'origin-[0%_50%]'
@@ -192,17 +208,13 @@ export default function TeamSection() {
                         decoding="async"
                         className="block h-full w-full scale-[1.03] object-cover saturate-[.22] brightness-[.9] contrast-[1.04]"
                       />
-
                       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.04),transparent_34%,transparent_58%,rgba(0,0,0,0.76))]" />
-
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 p-4 md:p-5">
                         <div className="theme-animate h-px w-14 bg-(--color-accent)" />
-                        <div className="absolute  h-[7px] w-8 bg-(--color-accent) [clip-path:polygon(0_0px,100%_-1px,calc(100%_-_6px)_100%,6px_100%)]" />
-
+                        <div className="absolute h-[7px] w-8 bg-(--color-accent) [clip-path:polygon(0_0px,100%_-1px,calc(100%_-_6px)_100%,6px_100%)]" />
                         <h3 className="pl-8 m-0 mt-2 font-display text-[clamp(1rem,1.25vw,1.4rem)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white">
                           {member.name}
                         </h3>
-
                         <p className="mt-1 m-0 text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.18em] text-white/68">
                           {member.role}
                         </p>
@@ -216,13 +228,12 @@ export default function TeamSection() {
         ))}
       </div>
 
-      {/* MOBILE GRID LAYOUT */}
       <div className="relative z-1 grid grid-cols-2 gap-4 min-[1000px]:hidden">
         {teamMembers.map((member) => (
           <article
             key={member.id}
             ref={(el) => {
-              if (el) imageRefs.current[member.id - 1] = el
+              if (el) mobileRefs.current[member.id - 1] = el
             }}
             className="team-card theme-animate relative aspect-square w-full overflow-hidden bg-(--color-bg) rounded-sm"
           >
@@ -233,17 +244,13 @@ export default function TeamSection() {
               decoding="async"
               className="block h-full w-full object-cover saturate-[.22] brightness-[.9] contrast-[1.04]"
             />
-
             <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0.04),transparent_34%,transparent_58%,rgba(0,0,0,0.76))]" />
-
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 p-4">
               <div className="theme-animate h-px w-10 bg-(--color-accent)" />
               <div className="absolute h-[6px] w-6 bg-(--color-accent) [clip-path:polygon(0_0px,100%_-1px,calc(100%_-_4px)_100%,4px_100%)]" />
-
               <h3 className="pl-6 m-0 mt-2 font-display text-[0.94rem] font-black uppercase leading-[0.96] tracking-[-0.02em] text-white">
                 {member.name}
               </h3>
-
               <p className="mt-1 m-0 text-[8px] font-semibold uppercase tracking-[0.18em] text-white/68">
                 {member.role}
               </p>
