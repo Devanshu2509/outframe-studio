@@ -20,11 +20,10 @@ const PIVOT = [103, -2]
 const SCALE = 0.78
 
 // Build the full SVG path string for a 360-degree circle.
-// Replace the entire buildPath loop with this:
 function buildPath(t) {
   const rotAngle = t * 0.04; // Slower, elegant rotation
   const pts = [];
-  const RESOLUTION = 180; 
+  const RESOLUTION = 90; 
   
   for (let i = 0; i < RESOLUTION; i++) {
     const thetaLocal = (i / RESOLUTION) * 2 * Math.PI;
@@ -60,7 +59,7 @@ function buildPath(t) {
     const p1 = pts[i];
     const p2 = pts[(i + 1) % RESOLUTION];
     const mid = [ (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 ];
-    d += ` Q ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} ${mid[0].toFixed(2)} ${mid[1].toFixed(2)}`;
+    d += ` Q ${p1[0]} ${p1[1]} ${mid[0]} ${mid[1]}`;
   }
   d += ' Z';
   
@@ -71,18 +70,27 @@ export default function HeroScene() {
   const lightPathRef = useRef(null)
   const darkPathRef  = useRef(null)
   const [isDark, setIsDark] = useState(false)
+  const [isTransitioning, setIsTransitioning] = useState(false)
 
   // ── Watch data-theme attribute on <html> ───────────────────────────────────
   useEffect(() => {
-    const check = () =>
+    let timer
+    const check = () => {
       setIsDark(document.documentElement.getAttribute('data-theme') === 'dark')
+      setIsTransitioning(true)
+      clearTimeout(timer)
+      timer = setTimeout(() => setIsTransitioning(false), 800)
+    }
     check()
     const obs = new MutationObserver(check)
     obs.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })
-    return () => obs.disconnect()
+    return () => {
+      obs.disconnect()
+      clearTimeout(timer)
+    }
   }, [])
 
   // ── Animation loop ─────────────────────────────────────────────────────────
@@ -95,14 +103,18 @@ export default function HeroScene() {
 
     const frame = (ts) => {
       const d = buildPath(ts * 0.001)
-      lightEl.setAttribute('d', d)
-      darkEl.setAttribute('d', d)
+      if (isDark || isTransitioning) {
+        darkEl.setAttribute('d', d)
+      }
+      if (!isDark || isTransitioning) {
+        lightEl.setAttribute('d', d)
+      }
       rafId = requestAnimationFrame(frame)
     }
 
     rafId = requestAnimationFrame(frame)
     return () => cancelAnimationFrame(rafId)
-  }, [])
+  }, [isDark, isTransitioning])
 
   return (
     <svg
@@ -149,8 +161,9 @@ export default function HeroScene() {
         fill="url(#blob-light)"
         style={{
           opacity: isDark ? 0 : 1,
+          visibility: isDark && !isTransitioning ? 'hidden' : 'visible',
           transition: 'opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1)',
-          willChange: 'opacity',
+          willChange: 'opacity, visibility',
         }}
       />
 
@@ -161,8 +174,9 @@ export default function HeroScene() {
         filter="url(#dark-bloom)"
         style={{
           opacity: isDark ? 1 : 0,
+          visibility: !isDark && !isTransitioning ? 'hidden' : 'visible',
           transition: 'opacity 0.75s cubic-bezier(0.4, 0, 0.2, 1)',
-          willChange: 'opacity',
+          willChange: 'opacity, visibility',
         }}
       />
     </svg>

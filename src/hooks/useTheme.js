@@ -4,14 +4,14 @@ const THEME_TRANSITION_MS = 1150
 const THEME_STORAGE_KEY = 'outframe-theme'
 
 function getInitialTheme() {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
 
   const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
   if (savedTheme === 'dark' || savedTheme === 'light') {
     return savedTheme
   }
 
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  return 'light'
 }
 
 export function useTheme() {

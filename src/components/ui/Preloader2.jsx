@@ -11,6 +11,15 @@ const ASSETS_TO_PRELOAD = [
   '/nova.jpg'
 ]
 
+const VIDEOS_TO_PRELOAD = [
+  '/videos/brand-strategy.mp4',
+  '/videos/brand-identity.mp4',
+  '/videos/website.mp4',
+  '/videos/digital-product.mp4',
+  '/videos/ecommerce.mp4',
+  '/videos/content-design.mp4'
+]
+
 export default function Preloader2({ onExitStart, onComplete }) {
   const [progress, setProgress] = useState(0)
   const preloaderRef = useRef(null)
@@ -126,29 +135,49 @@ export default function Preloader2({ onExitStart, onComplete }) {
     }
 
     // 4. Asset loading logic (or fallback to simulated progress loop)
-    if (ASSETS_TO_PRELOAD.length > 0) {
+    const totalAssets = ASSETS_TO_PRELOAD.length + VIDEOS_TO_PRELOAD.length
+    if (totalAssets > 0) {
       let loadedAssets = 0
 
-      // Fallback timer: resolve loading after 4.5s even if an asset fails/hangs
+      // Fallback timer: resolve loading after 7.5s even if an asset fails/hangs (videos take longer)
       fallbackTimer = setTimeout(() => {
         if (!isCleanedUp) {
           animateProgressTo(100)
         }
-      }, 4500)
+      }, 7500)
 
+      const handleAssetLoaded = () => {
+        if (isCleanedUp) return
+        loadedAssets++
+        const percentComplete = (loadedAssets / totalAssets) * 100
+        animateProgressTo(percentComplete)
+        
+        if (loadedAssets === totalAssets) {
+          clearTimeout(fallbackTimer)
+        }
+      }
+
+      // Preload images
       ASSETS_TO_PRELOAD.forEach(src => {
         const img = new Image()
-        img.onload = img.onerror = () => {
-          if (isCleanedUp) return
-          loadedAssets++
-          const percentComplete = (loadedAssets / ASSETS_TO_PRELOAD.length) * 100
-          animateProgressTo(percentComplete)
-          
-          if (loadedAssets === ASSETS_TO_PRELOAD.length) {
-            clearTimeout(fallbackTimer)
-          }
-        }
+        img.onload = img.onerror = handleAssetLoaded
         img.src = src
+      })
+
+      // Preload videos
+      VIDEOS_TO_PRELOAD.forEach(src => {
+        const video = document.createElement('video')
+        video.preload = 'auto'
+        video.muted = true
+        video.playsInline = true
+        
+        // Listen to canplaythrough/error to count it as ready
+        video.oncanplaythrough = video.onerror = () => {
+          video.oncanplaythrough = video.onerror = null
+          handleAssetLoaded()
+        }
+        video.src = src
+        video.load()
       })
     } else {
       // Fallback loop if no assets
