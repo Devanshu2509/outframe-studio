@@ -168,39 +168,24 @@ export default function Philosophy() {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      className="theme-animate relative w-full overflow-hidden bg-[var(--color-bg)] px-[clamp(1.5rem,6vw,6rem)] py-[clamp(5rem,9vw,8rem)] text-[var(--color-fg)]"
-    >
-
-      <div className="mx-auto w-full max-w-7xl">
-        <div
-          ref={labelRef}
-          className="mb-8 flex items-center gap-4"
-        >
-          <div className="theme-animate relative hidden md:block">
-            <div className="h-px w-20 bg-[var(--color-accent)]" />
-            <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+    <section ref={sectionRef} className="section-shell section-shell--comfortable">
+      <div className="content-wrap">
+        <div ref={labelRef} className="eyebrow mb-8">
+          <div className="eyebrow-mark">
+            <div className="eyebrow-line" />
+            <div className="eyebrow-notch" />
           </div>
 
-          <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-            03 — Philosophy
-          </span>
+          <span className="eyebrow-text">03 — Philosophy</span>
         </div>
 
-        <h2
-          ref={bigTextRef}
-          className="theme-animate relative z-10 m-0 mb-8 max-w-5xl font-display text-[clamp(3.25rem,6.5vw,7.5rem)] uppercase leading-[0.9] tracking-[-0.04em] text-[var(--color-fg)]"
-        >
+        <h2 ref={bigTextRef} className="heading-section heading-section--philosophy">
           Beyond
           <br />
           <span className="text-[var(--color-accent)]">The Frame.</span>
         </h2>
 
-        <div
-          ref={lineRef}
-          className="theme-animate mb-16 h-px w-full origin-left bg-[color:color-mix(in_srgb,var(--color-fg)_14%,transparent)]"
-        />
+        <div ref={lineRef} className="divider-fade mb-16" />
 
         <div className="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
           {pillars.map((p, i) => (
@@ -220,9 +205,9 @@ export default function Philosophy() {
                     {p.num}
                   </span>
 
-                  <div className="theme-animate relative hidden sm:block">
-                    <div className="h-px w-14 bg-[var(--color-accent)] opacity-70 transition-all duration-300 group-hover:w-16" />
-                    <div className="absolute left-0  h-[8px] w-9 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_8px)_100%,8px_100%)]" />
+                  <div className="eyebrow-mark hidden sm:block">
+                    <div className="eyebrow-line w-14 opacity-70 transition-all duration-300 group-hover:w-16" />
+                    <div className="eyebrow-notch eyebrow-notch--sm" />
                   </div>
                 </div>
 

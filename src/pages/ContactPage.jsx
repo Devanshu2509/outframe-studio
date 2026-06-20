@@ -61,30 +61,22 @@ export default function ContactPage() {
 
   return (
     <>
-    <div
-      ref={pageRef}
-      className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-    >
-      <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)]">
-        <section className="relative overflow-visible border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-12 pt-28 md:pb-14 md:pt-32">
+    <div ref={pageRef} className="page-shell">
+      <div className="page-container">
+        <section className="page-hero overflow-visible">
           <div ref={heroRef} className="relative z-10">
             <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-end">
               <div className="xl:col-span-8">
-                <div data-hero-item className="mb-6 flex items-center gap-4">
-                  <div className="relative hidden md:block">
-                    <div className="h-px w-20 bg-[var(--color-accent)]" />
-                    <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                <div data-hero-item className="eyebrow mb-6">
+                  <div className="eyebrow-mark">
+                    <div className="eyebrow-line" />
+                    <div className="eyebrow-notch" />
                   </div>
 
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                    03 — Get In Touch
-                  </span>
+                  <span className="eyebrow-text">03 — Get In Touch</span>
                 </div>
 
-                <h1
-                  data-hero-item
-                  className="m-0 max-w-[9ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.015em] text-[var(--color-fg)]"
-                >
+                <h1 data-hero-item className="heading-page heading-page--hero">
                   Start A
                   <br />
                   <span className="text-[var(--color-accent)]">Project</span>
@@ -93,35 +85,28 @@ export default function ContactPage() {
 
               <div className="xl:col-span-4 xl:pb-2">
                 <div data-hero-item className="max-w-[24rem] xl:ml-auto">
-                  <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                    <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                      Response
-                    </span>
-                    <span className="font-display text-[clamp(1.15rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
-                      24H
-                    </span>
+                  <div className="hero-stat">
+                    <span className="hero-stat-label">Response</span>
+                    <span className="hero-stat-value">24H</span>
                   </div>
 
-                  <p className="max-w-[24rem] font-sans text-[clamp(0.96rem,1vw,1rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                  <p className="body-copy body-copy--sm max-w-[24rem]">
                     Tell us what you’re building, what stage you’re in, and where you want to go next. We usually reply within 24 hours.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div
-              data-hero-item
-              className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
-            >
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+            <div data-hero-item className="hero-meta">
+              <div className="hero-meta-item">
                 Websites, products, motion-led experiences
               </div>
 
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
+              <div className="hero-meta-item hero-meta-item--center">
                 Clear scope, fast replies, direct communication
               </div>
 
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
+              <div className="hero-meta-item hero-meta-item--accent">
                 Start with the essentials
               </div>
             </div>
@@ -129,16 +114,14 @@ export default function ContactPage() {
         </section>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)]">
+      <div className="content-wrap--inset">
         <section className="grid grid-cols-1 gap-14 py-16 lg:grid-cols-12 lg:gap-20 lg:py-20">
           <aside
             ref={contactInfoRef}
             className="flex flex-col gap-12 lg:col-span-4"
           >
             <div>
-              <div className="mb-4 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                Email
-              </div>
+              <div className="label-kicker mb-4">Email</div>
               <a
                 href="mailto:hello@outframe.studio"
                 className="theme-animate inline-block font-display text-[clamp(1.35rem,2vw,1.5rem)] uppercase leading-[1.05] tracking-[-0.02em] text-[var(--color-fg)] transition-colors duration-300 hover:text-[var(--color-accent)]"
@@ -147,10 +130,8 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6">
-              <div className="mb-4 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                Phone
-              </div>
+            <div className="border-fade-t pt-6">
+              <div className="label-kicker mb-4">Phone</div>
               <a
                 href="tel:+5511999999999"
                 className="theme-animate inline-block font-sans text-[1rem] font-medium leading-[1.8] tracking-[0.04em] text-[color:color-mix(in_srgb,var(--color-fg)_64%,transparent)] transition-colors duration-300 hover:text-[var(--color-accent)]"
@@ -159,10 +140,8 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6">
-              <div className="mb-4 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                Social
-              </div>
+            <div className="border-fade-t pt-6">
+              <div className="label-kicker mb-4">Social</div>
               <div className="flex flex-col gap-3">
                 <a
                   href="#"
@@ -185,10 +164,8 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6">
-              <div className="mb-4 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                Best Fit
-              </div>
+            <div className="border-fade-t pt-6">
+              <div className="label-kicker mb-4">Best Fit</div>
               <p className="m-0 max-w-[20rem] font-sans text-[0.96rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
                 Best for websites, web apps, motion-heavy experiences, and custom product design systems.
               </p>
@@ -196,13 +173,13 @@ export default function ContactPage() {
           </aside>
 
           <div ref={formRef} className="lg:col-span-8">
-            <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-2 lg:border-t-0 lg:pt-0">
+            <div className="border-fade-t pt-2 lg:border-t-0 lg:pt-0">
               <form onSubmit={handleSubmit} className="flex flex-col gap-10">
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                   <div className="group flex flex-col gap-3">
                     <label
                       htmlFor="name"
-                      className="font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_46%,transparent)] transition-colors group-focus-within:text-[var(--color-accent)]"
+                      className="label-field transition-colors group-focus-within:text-[var(--color-accent)]"
                     >
                       Name
                     </label>
@@ -212,14 +189,14 @@ export default function ContactPage() {
                       name="name"
                       required
                       placeholder="Your name"
-                      className="theme-animate w-full border-0 border-b border-[color:color-mix(in_srgb,var(--color-fg)_16%,transparent)] bg-transparent py-4 font-sans text-[1.05rem] font-medium text-[var(--color-fg)] outline-none placeholder:text-[color:color-mix(in_srgb,var(--color-fg)_28%,transparent)] transition-colors focus:border-[var(--color-accent)]"
+                      className="input-field"
                     />
                   </div>
 
                   <div className="group flex flex-col gap-3">
                     <label
                       htmlFor="email"
-                      className="font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_46%,transparent)] transition-colors group-focus-within:text-[var(--color-accent)]"
+                      className="label-field transition-colors group-focus-within:text-[var(--color-accent)]"
                     >
                       Email
                     </label>
@@ -229,7 +206,7 @@ export default function ContactPage() {
                       name="email"
                       required
                       placeholder="you@company.com"
-                      className="theme-animate w-full border-0 border-b border-[color:color-mix(in_srgb,var(--color-fg)_16%,transparent)] bg-transparent py-4 font-sans text-[1.05rem] font-medium text-[var(--color-fg)] outline-none placeholder:text-[color:color-mix(in_srgb,var(--color-fg)_28%,transparent)] transition-colors focus:border-[var(--color-accent)]"
+                      className="input-field"
                     />
                   </div>
                 </div>
@@ -237,7 +214,7 @@ export default function ContactPage() {
                 <div className="group flex flex-col gap-3">
                   <label
                     htmlFor="interest"
-                    className="font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_46%,transparent)] transition-colors group-focus-within:text-[var(--color-accent)]"
+                    className="label-field transition-colors group-focus-within:text-[var(--color-accent)]"
                   >
                     Interested In
                   </label>
@@ -245,7 +222,7 @@ export default function ContactPage() {
                     <select
                       id="interest"
                       name="interest"
-                      className="theme-animate w-full cursor-pointer appearance-none border-0 border-b border-[color:color-mix(in_srgb,var(--color-fg)_16%,transparent)] bg-transparent py-4 pr-10 font-sans text-[1.05rem] font-medium text-[var(--color-fg)] outline-none transition-colors focus:border-[var(--color-accent)]"
+                      className="input-field cursor-pointer appearance-none pr-10"
                       defaultValue="web"
                     >
                       <option value="web">Website Development</option>
@@ -278,7 +255,7 @@ export default function ContactPage() {
                 <div className="group flex flex-col gap-3">
                   <label
                     htmlFor="message"
-                    className="font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_46%,transparent)] transition-colors group-focus-within:text-[var(--color-accent)]"
+                    className="label-field transition-colors group-focus-within:text-[var(--color-accent)]"
                   >
                     Project Details
                   </label>
@@ -288,7 +265,7 @@ export default function ContactPage() {
                     rows="5"
                     required
                     placeholder="Tell us about the scope, timeline, goals, and anything else that matters."
-                    className="theme-animate w-full resize-none border-0 border-b border-[color:color-mix(in_srgb,var(--color-fg)_16%,transparent)] bg-transparent py-4 font-sans text-[1.05rem] font-medium leading-[1.9] text-[var(--color-fg)] outline-none placeholder:text-[color:color-mix(in_srgb,var(--color-fg)_28%,transparent)] transition-colors focus:border-[var(--color-accent)]"
+                    className="input-field resize-none leading-[1.9]"
                   />
                 </div>
 
@@ -299,7 +276,7 @@ export default function ContactPage() {
 
                   <div className="min-h-[1.25rem]">
                     {formState === 'success' && (
-                      <span className="font-display text-[10px] font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                      <span className="label-field text-[var(--color-accent)]">
                         Message sent successfully
                       </span>
                     )}

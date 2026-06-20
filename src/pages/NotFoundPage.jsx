@@ -7,12 +7,12 @@ export default function NotFoundPage() {
   const displayPath = location.pathname
 
   return (
-    <div className="theme-animate relative min-h-[100svh] overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)]">
-      <div className="mx-auto flex min-h-[100svh] w-full max-w-[1720px] items-center pl-7 px-[clamp(1.5rem,6vw,6rem)] py-24">
+    <div className="page-shell relative min-h-[100svh] overflow-hidden">
+      <div className="page-container--wide flex min-h-[100svh] items-center pl-7 py-24">
         <section className="relative w-full">
           <div className="mx-auto flex max-w-[820px] flex-col items-center text-center">
             <div className="theme-animate mb-8 inline-flex items-center rounded-full border border-[color:color-mix(in_srgb,var(--color-accent)_38%,transparent)] px-5 py-1.5">
-              <span className="font-display text-[10px] font-black uppercase tracking-[0.24em] text-[var(--color-accent)]">
+              <span className="eyebrow-text label-kicker--wide">
                 Error 404 // Signal Lost
               </span>
             </div>
@@ -31,7 +31,7 @@ export default function NotFoundPage() {
                 Out of Frame
               </h2>
 
-              <p className="theme-animate mt-5 max-w-[34rem] font-sans text-[clamp(0.98rem,1.1vw,1.08rem)] font-medium leading-[1.9] tracking-[0.02em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+              <p className="body-copy body-copy--sm mt-5 max-w-[34rem] tracking-[0.02em]">
                 This page went out of frame — or it never existed. The signal was lost beyond the frame.
               </p>
 
@@ -52,7 +52,7 @@ export default function NotFoundPage() {
 
               <TransitionLink
                 to="/cases"
-                className="theme-animate inline-flex h-[52px] items-center justify-center gap-3 border border-[color:color-mix(in_srgb,var(--color-fg)_16%,transparent)] px-8 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[var(--color-fg)] transition-all duration-300 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] max-[640px]:h-[46px]"
+                className="btn-secondary"
               >
                 View Projects
                 <svg

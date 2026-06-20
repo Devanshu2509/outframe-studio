@@ -142,26 +142,21 @@ export default function TeamSection() {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      className="theme-animate relative w-full overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)]"
-    >
+    <section ref={sectionRef} className="section-shell section-shell--flush">
       <div
         ref={headerRef}
-        className="team-header theme-animate pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center"
+        className="team-header pointer-events-none absolute inset-0 z-10 flex h-[100svh] w-full flex-col items-center justify-center gap-4 px-4 text-center"
       >
-        <div className="flex items-center gap-4">
-          <div className="relative hidden md:block">
-            <div className="h-px w-20 bg-[var(--color-accent)]" />
-            <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+        <div className="eyebrow">
+          <div className="eyebrow-mark">
+            <div className="eyebrow-line" />
+            <div className="eyebrow-notch" />
           </div>
 
-          <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-            03 — The Studio
-          </span>
+          <span className="eyebrow-text">03 — The Studio</span>
         </div>
 
-        <h2 className="m-0 font-display text-[clamp(3rem,7vw,7.5rem)] font-black uppercase leading-[0.92] tracking-[-0.02em] text-[var(--color-fg)]">
+        <h2 className="heading-page heading-page--team m-0 font-black">
           People
           <br />
           <span className="text-[var(--color-accent)]">Behind</span>

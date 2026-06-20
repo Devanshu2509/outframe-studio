@@ -224,7 +224,7 @@ export default function Footer() {
 function FooterColumn({ title, links }) {
   return (
     <div className="footer-column flex flex-col">
-      <div className="mb-4 inline-flex px-2 py-0.5 bg-[var(--color-accent)] font-display text-[10px] font-bold uppercase tracking-widest text-[var(--color-bg)] self-start">
+      <div className="footer-col-label">
         {title}
       </div>
       <ul className="flex flex-col gap-2">

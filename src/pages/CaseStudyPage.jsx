@@ -261,14 +261,14 @@ export default function CaseStudyPage() {
 
   if (!project) {
     return (
-      <div className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]">
-        <div className="mx-auto max-w-7xl px-[clamp(1.5rem,6vw,6rem)] py-32">
+      <div className="page-shell">
+        <div className="content-wrap--inset py-32">
           <p className="font-display text-[clamp(2rem,4vw,4rem)] uppercase">
             Case not found
           </p>
           <TransitionLink
             to="/cases"
-            className="mt-6 inline-flex items-center gap-3 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[var(--color-accent)]"
+            className="text-link-back mt-6"
           >
             Back to cases
             <span className="h-px w-8 bg-current" />
@@ -280,66 +280,45 @@ export default function CaseStudyPage() {
 
   return (
     <>
-    <div
-      ref={pageRef}
-      className="theme-animate relative min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-    >
-      <div className="mx-auto w-full max-w-[1720px] px-[clamp(1.5rem,6vw,6rem)]">
-        <section className="relative overflow-visible border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-12 pt-28 md:pb-14 md:pt-32">
+    <div ref={pageRef} className="page-shell relative">
+      <div className="page-container--wide">
+        <section className="page-hero overflow-visible">
           <div className="relative z-10 grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-end">
             <div className="xl:col-span-8">
-              <div data-hero-item className="mb-6 flex items-center gap-4">
-                <div className="relative hidden md:block">
-                  <div className="h-px w-20 bg-[var(--color-accent)]" />
-                  <div className="absolute left-0 h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+              <div data-hero-item className="eyebrow mb-6">
+                <div className="eyebrow-mark">
+                  <div className="eyebrow-line" />
+                  <div className="eyebrow-notch" />
                 </div>
 
-                <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
+                <span className="eyebrow-text">
                   {project.id} — Case Study
                 </span>
               </div>
 
-              <h1
-                data-hero-item
-                className="m-0 max-w-6xl font-display text-[clamp(3.5rem,8vw,8.6rem)] uppercase leading-[0.8] tracking-[-0.015em]"
-              >
+              <h1 data-hero-item className="heading-page heading-page--case-study">
                 {project.title}
               </h1>
             </div>
 
             <div className="xl:col-span-4 xl:pb-2">
               <div data-hero-item className="max-w-[27rem] xl:ml-auto">
-                <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                    Project
-                  </span>
-                  <span className="font-display text-[clamp(1.15rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
-                    {project.year}
-                  </span>
+                <div className="hero-stat">
+                  <span className="hero-stat-label">Project</span>
+                  <span className="hero-stat-value">{project.year}</span>
                 </div>
 
-                <p className="font-sans text-[clamp(0.98rem,1vw,1.05rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                <p className="body-copy body-copy--sm">
                   {project.label} · A restrained filmstrip narrative with only key visual frames, so the page stays cinematic without feeling repetitive.
                 </p>
               </div>
             </div>
           </div>
 
-          <div
-            data-hero-item
-            className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
-          >
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-              Narrative structure across key project frames
-            </div>
-
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
-              Overview · Challenge · Approach · Outcome
-            </div>
-
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
-              Scroll through the case
-            </div>
+          <div data-hero-item className="hero-meta">
+            <div className="hero-meta-item">Narrative structure across key project frames</div>
+            <div className="hero-meta-item hero-meta-item--center">Overview · Challenge · Approach · Outcome</div>
+            <div className="hero-meta-item hero-meta-item--accent">Scroll through the case</div>
           </div>
         </section>
 
@@ -349,26 +328,22 @@ export default function CaseStudyPage() {
               <div className="xl:sticky xl:top-20 xl:min-h-screen xl:py-12">
                 <div className="flex flex-col gap-8 xl:pr-8 xl:pt-6">
                   <div data-rail-item>
-                    <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                      Impact
-                    </div>
-                    <p className="m-0 max-w-[20rem] font-sans text-[1rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_60%,transparent)]">
+                    <div className="frame-label">Impact</div>
+                    <p className="frame-body m-0 max-w-[20rem]">
                       {project.impact}
                     </p>
                   </div>
 
                   <div
                     data-rail-item
-                    className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6"
+                    className="border-fade-t pt-6"
                   >
-                    <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                      Deliverables
-                    </div>
+                    <div className="frame-label">Deliverables</div>
                     <div className="flex flex-wrap gap-2">
                       {project.deliverables.map((item) => (
                         <span
                           key={item}
-                          className="border border-[color:color-mix(in_srgb,var(--color-fg)_14%,transparent)] px-3 py-[5px] font-display text-[9px] font-black uppercase tracking-[0.16em] text-[color:color-mix(in_srgb,var(--color-fg)_48%,transparent)]"
+                          className="tag-chip"
                         >
                           {item}
                         </span>
@@ -378,16 +353,14 @@ export default function CaseStudyPage() {
 
                   <div
                     data-rail-item
-                    className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6"
+                    className="border-fade-t pt-6"
                   >
-                    <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                      Stack
-                    </div>
+                    <div className="frame-label">Stack</div>
                     <div className="flex flex-wrap gap-2">
                       {project.tech.map((item) => (
                         <span
                           key={item}
-                          className="border border-[color:color-mix(in_srgb,var(--color-fg)_14%,transparent)] px-3 py-[5px] font-display text-[9px] font-black uppercase tracking-[0.16em] text-[color:color-mix(in_srgb,var(--color-fg)_48%,transparent)]"
+                          className="tag-chip"
                         >
                           {item}
                         </span>
@@ -397,11 +370,11 @@ export default function CaseStudyPage() {
 
                   <div
                     data-rail-item
-                    className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-6"
+                    className="border-fade-t pt-6"
                   >
                     <TransitionLink
                       to="/cases"
-                      className="inline-flex items-center gap-3 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_54%,transparent)] transition-colors duration-300 hover:text-[var(--color-accent)]"
+                      className="text-link-back"
                     >
                       Back to cases
                       <span className="h-px w-8 bg-current" />
@@ -442,7 +415,7 @@ export default function CaseStudyPage() {
                               />
                               <div
                                 data-frame-overlay
-                                className="pointer-events-none absolute inset-0 z-20 origin-left bg-[var(--color-accent)]"
+                                className="reveal-overlay z-20 origin-left"
                               />
                               <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_srgb,black_44%,transparent),transparent_60%)]" />
                             </div>
@@ -450,13 +423,11 @@ export default function CaseStudyPage() {
 
                           <div className="md:col-span-5 md:pl-4">
                             <div data-frame-content className="relative z-10">
-                              <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                                {frame.label}
-                              </div>
+                              <div className="frame-label">{frame.label}</div>
                               <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                                 {frame.title}
                               </h2>
-                              <p className="mt-5 max-w-[28rem] font-sans text-[1rem] font-medium leading-[1.92] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                              <p className="frame-body mt-5 max-w-[28rem]">
                                 {frame.text}
                               </p>
                             </div>
@@ -466,13 +437,11 @@ export default function CaseStudyPage() {
                         <>
                           <div className="md:col-span-5 md:order-1 md:pr-4">
                             <div data-frame-content className="relative z-10">
-                              <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
-                                {frame.label}
-                              </div>
+                              <div className="frame-label">{frame.label}</div>
                               <h2 className="m-0 max-w-[10ch] font-display text-[clamp(2rem,4vw,4.2rem)] uppercase leading-[0.88] tracking-[-0.025em]">
                                 {frame.title}
                               </h2>
-                              <p className="mt-5 max-w-[28rem] font-sans text-[1rem] font-medium leading-[1.92] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                              <p className="frame-body mt-5 max-w-[28rem]">
                                 {frame.text}
                               </p>
                             </div>
@@ -491,7 +460,7 @@ export default function CaseStudyPage() {
                               />
                               <div
                                 data-frame-overlay
-                                className="pointer-events-none absolute inset-0 z-20 origin-left bg-[var(--color-accent)]"
+                                className="reveal-overlay z-20 origin-left"
                               />
                               <div className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_srgb,black_44%,transparent),transparent_60%)]" />
                             </div>
@@ -546,14 +515,12 @@ export default function CaseStudyPage() {
           </div>
         </section>
 
-        <section className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] py-14 md:py-16">
+        <section className="border-fade-t py-14 md:py-16">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-end">
             <div className="border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-5 md:border-b-0 md:pb-0">
               {previousProject ? (
                 <TransitionLink to={`/cases/${previousProject.slug}`} className="group block">
-                  <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
-                    Previous Case
-                  </div>
+                  <div className="label-kicker--soft mb-3">Previous Case</div>
                   <h3 className="m-0 font-display text-[clamp(1.8rem,3vw,3rem)] uppercase leading-[0.92] tracking-[-0.04em] transition-colors duration-300 group-hover:text-[var(--color-accent)]">
                     {previousProject.title}
                   </h3>
@@ -563,9 +530,7 @@ export default function CaseStudyPage() {
                 </TransitionLink>
               ) : (
                 <div className="opacity-40">
-                  <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
-                    Previous Case
-                  </div>
+                  <div className="label-kicker--soft mb-3">Previous Case</div>
                   <h3 className="m-0 font-display text-[clamp(1.8rem,3vw,3rem)] uppercase leading-[0.92] tracking-[-0.04em]">
                     —
                   </h3>
@@ -580,9 +545,7 @@ export default function CaseStudyPage() {
             <div className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:border-t-0 md:pt-0 md:text-right">
               {nextProject ? (
                 <TransitionLink to={`/cases/${nextProject.slug}`} className="group block">
-                  <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
-                    Next Case
-                  </div>
+                  <div className="label-kicker--soft mb-3">Next Case</div>
                   <h3 className="m-0 font-display text-[clamp(1.8rem,3vw,3rem)] uppercase leading-[0.92] tracking-[-0.04em] transition-colors duration-300 group-hover:text-[var(--color-accent)]">
                     {nextProject.title}
                   </h3>
@@ -592,9 +555,7 @@ export default function CaseStudyPage() {
                 </TransitionLink>
               ) : (
                 <div className="opacity-40 md:text-right">
-                  <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_34%,transparent)]">
-                    Next Case
-                  </div>
+                  <div className="label-kicker--soft mb-3">Next Case</div>
                   <h3 className="m-0 font-display text-[clamp(1.8rem,3vw,3rem)] uppercase leading-[0.92] tracking-[-0.04em]">
                     —
                   </h3>

@@ -222,31 +222,20 @@ export default function ServicesPage() {
 
   return (
     <>
-    <div
-      ref={pageRef}
-      className="theme-animate relative z-10 min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-    >
-      <div className="theme-animate mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)] py-24 md:py-28">
-        <section
-          ref={heroRef}
-          className="theme-animate relative border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-10 md:pb-12"
-        >
+    <div ref={pageRef} className="page-shell relative z-10">
+      <div className="page-container py-24 md:py-28">
+        <section ref={heroRef} className="theme-animate relative border-fade-b pb-10 md:pb-12">
           <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-end">
             <div className="xl:col-span-8">
-              <div data-hero-item className="theme-animate mb-6 flex items-center gap-4">
-                <div className="theme-animate relative hidden md:block">
-                  <div className="theme-animate h-px w-20 bg-[var(--color-accent)]" />
-                  <div className="theme-animate absolute left-0 h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+              <div data-hero-item className="eyebrow mb-6">
+                <div className="eyebrow-mark">
+                  <div className="eyebrow-line" />
+                  <div className="eyebrow-notch" />
                 </div>
-                <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                  01 — Services
-                </span>
+                <span className="eyebrow-text">01 — Services</span>
               </div>
 
-              <h1
-                data-hero-item
-                className="theme-animate m-0 max-w-[8ch] font-display text-[clamp(3.4rem,6.2vw,6.8rem)] uppercase leading-[0.86] tracking-[-0.025em] text-[var(--color-fg)]"
-              >
+              <h1 data-hero-item className="heading-page heading-page--hero-alt max-w-[8ch]">
                 Strategy.
                 <br />
                 Identity.
@@ -257,16 +246,12 @@ export default function ServicesPage() {
 
             <div className="xl:col-span-4 xl:pb-2">
               <div data-hero-item className="max-w-[24rem] xl:ml-auto">
-                <div className="theme-animate mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                  <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                    Capabilities
-                  </span>
-                  <span className="theme-animate font-display text-[clamp(1.2rem,2vw,1.8rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
-                    06
-                  </span>
+                <div className="hero-stat">
+                  <span className="hero-stat-label">Capabilities</span>
+                  <span className="hero-stat-value text-[clamp(1.2rem,2vw,1.8rem)]">06</span>
                 </div>
 
-                <p className="theme-animate font-sans text-[0.96rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
+                <p className="body-copy body-copy--fixed">
                   A focused service ecosystem spanning brand thinking, visual systems, digital products,
                   commerce, and content — designed to move brands with more precision and impact.
                 </p>
@@ -274,21 +259,10 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div
-            data-hero-item
-            className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
-          >
-            <div className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-              Research, design, motion, systems
-            </div>
-
-            <div className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
-              Brand · Websites · Products · E-commerce · Content
-            </div>
-
-            <div className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
-              Selected capabilities below
-            </div>
+          <div data-hero-item className="hero-meta">
+            <div className="hero-meta-item">Research, design, motion, systems</div>
+            <div className="hero-meta-item hero-meta-item--center">Brand · Websites · Products · E-commerce · Content</div>
+            <div className="hero-meta-item hero-meta-item--accent">Selected capabilities below</div>
           </div>
         </section>
       </div>
@@ -318,7 +292,7 @@ export default function ServicesPage() {
                     {service.title}
                   </h2>
 
-                  <p className="theme-animate m-0 max-w-[220px] pb-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_48%,transparent)] md:text-right">
+                  <p className="label-muted m-0 max-w-[220px] pb-1 tracking-[0.2em] md:text-right">
                     {service.subtitle}
                   </p>
                 </div>
@@ -326,10 +300,10 @@ export default function ServicesPage() {
 
               <div className="grid w-full grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 lg:items-start">
                 <div className="lg:col-span-5">
-                  <div className="theme-animate relative w-full max-w-[500px] aspect-[8/5] overflow-hidden bg-[var(--color-surface)]">
+                  <div className="media-frame--video mb-8">
                     <video
                       ref={(el) => (mediaRef.current[index] = el)}
-                      className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                      className="media-cover"
                       src={service.video}
                       poster={service.poster}
                       autoPlay
@@ -343,9 +317,7 @@ export default function ServicesPage() {
 
                 <div className="flex flex-col lg:col-span-6 lg:col-start-7 lg:pt-2">
                   <div className="theme-animate mb-8">
-                    <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_40%,transparent)]">
-                      Services
-                    </span>
+                    <span className="label-field">Services</span>
                   </div>
 
                   <p className="theme-animate m-0 mb-14 max-w-[29rem] font-sans text-[clamp(0.98rem,1.08vw,1.04rem)] leading-[1.95] tracking-[0.012em] text-[color:color-mix(in_srgb,var(--color-fg)_72%,transparent)]">
@@ -364,7 +336,7 @@ export default function ServicesPage() {
                   </ul>
 
                   <div className="theme-animate mt-12 flex flex-wrap items-center gap-x-6 gap-y-3 pt-2">
-                    <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                    <span className="label-muted text-[var(--color-accent)] tracking-[0.18em]">
                       {service.subtitle}
                     </span>
                     <span className="theme-animate font-sans text-[0.76rem] uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_38%,transparent)]">

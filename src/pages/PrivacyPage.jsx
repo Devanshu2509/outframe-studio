@@ -90,33 +90,21 @@ export default function PrivacyPage() {
 
   return (
     <>
-      <div
-        ref={pageRef}
-        className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-      >
-        <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)]">
+      <div ref={pageRef} className="page-shell">
+        <div className="page-container">
 
-          {/* ── HERO ── */}
-          <section
-            ref={heroRef}
-            className="relative border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-12 pt-28 md:pb-14 md:pt-32"
-          >
+          <section ref={heroRef} className="page-hero border-fade-b">
             <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-end">
               <div className="xl:col-span-8">
-                <div data-hero-item className="mb-6 flex items-center gap-4">
-                  <div className="theme-animate relative hidden md:block">
-                    <div className="h-px w-20 bg-[var(--color-accent)]" />
-                    <div className="absolute left-0 h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                <div data-hero-item className="eyebrow mb-6">
+                  <div className="eyebrow-mark">
+                    <div className="eyebrow-line" />
+                    <div className="eyebrow-notch" />
                   </div>
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                    Legal — Privacy
-                  </span>
+                  <span className="eyebrow-text">Legal — Privacy</span>
                 </div>
 
-                <h1
-                  data-hero-item
-                  className="m-0 max-w-[12ch] font-display text-[clamp(3.4rem,6.2vw,6.8rem)] uppercase leading-[0.86] tracking-[-0.05em] text-[var(--color-fg)]"
-                >
+                <h1 data-hero-item className="heading-page heading-page--legal">
                   Privacy
                   <br />
                   <span className="text-[var(--color-accent)]">Policy</span>
@@ -125,31 +113,21 @@ export default function PrivacyPage() {
 
               <div className="xl:col-span-4 xl:pb-2">
                 <div data-hero-item className="max-w-[24rem] xl:ml-auto">
-                  <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                    <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                      Effective
-                    </span>
-                    <span className="font-display text-[clamp(1.2rem,2vw,1.8rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
-                      2026
-                    </span>
+                  <div className="hero-stat">
+                    <span className="hero-stat-label">Effective</span>
+                    <span className="hero-stat-value text-[clamp(1.2rem,2vw,1.8rem)]">2026</span>
                   </div>
-                  <p className="font-sans text-[clamp(0.96rem,1vw,1rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                  <p className="body-copy body-copy--sm">
                     Your privacy matters to us. This policy outlines what information we collect, how we use it, and the choices available to you regarding your personal data.
                   </p>
                 </div>
               </div>
             </div>
 
-            <div data-hero-item className="mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3">
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                Outframe Studio — Legal
-              </div>
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
-                GDPR & data protection aligned
-              </div>
-              <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
-                Last updated: June 2026
-              </div>
+            <div data-hero-item className="hero-meta">
+              <div className="hero-meta-item">Outframe Studio — Legal</div>
+              <div className="hero-meta-item hero-meta-item--center">GDPR & data protection aligned</div>
+              <div className="hero-meta-item hero-meta-item--accent">Last updated: June 2026</div>
             </div>
           </section>
 
@@ -160,7 +138,7 @@ export default function PrivacyPage() {
                 <div
                   key={s.num}
                   className={`privacy-section-row grid grid-cols-1 gap-6 py-10 md:grid-cols-12 md:gap-10 ${
-                    i > 0 ? 'border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)]' : ''
+                    i > 0 ? 'border-fade-t' : ''
                   }`}
                 >
                   <div className="md:col-span-4">
@@ -183,9 +161,9 @@ export default function PrivacyPage() {
           </section>
 
           {/* ── BOTTOM NAV ── */}
-          <section className="border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-20 pt-10">
+          <section className="border-fade-t pb-20 pt-10">
             <div className="flex flex-wrap items-center justify-between gap-6">
-              <p className="m-0 font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+              <p className="label-muted m-0 tracking-[0.22em]">
                 Privacy questions?{' '}
                 <TransitionLink
                   to="/contact"
@@ -196,7 +174,7 @@ export default function PrivacyPage() {
               </p>
               <TransitionLink
                 to="/terms"
-                className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] hover:text-[var(--color-accent)] transition-colors"
+                className="label-muted tracking-[0.22em] transition-colors hover:text-[var(--color-accent)]"
               >
                 Terms of Service →
               </TransitionLink>

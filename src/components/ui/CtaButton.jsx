@@ -1,7 +1,6 @@
 import TransitionLink from '../transitions/TransitionLink'
 
-export const ctaButtonClassName =
-  'theme-animate group relative inline-flex w-fit items-center gap-4 overflow-hidden bg-[var(--color-accent)] px-8 py-4 font-display text-xs uppercase tracking-[0.18em] text-[var(--color-button-text)] no-underline [clip-path:polygon(0_0,100%_0,100%_calc(100%_-_8px),calc(100%_-_8px)_100%,0_100%)] transition-all duration-300 hover:brightness-95 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70'
+export const ctaButtonClassName = 'cta-button group'
 
 function CtaArrow() {
   return (

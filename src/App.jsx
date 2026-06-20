@@ -14,6 +14,7 @@ import { PageTransitionProvider } from './components/transitions/PageTransitionP
 import TransitionOverlay from './components/transitions/TransitionOverlay'
 import PageShell from './components/transitions/PageShell'
 import Preloader2 from './components/ui/Preloader2'
+import LenInspiredGuestWorld from './components/sections/LenInspiredGuestWorld'
 
 function AppRoutes() {
   const [appMounted, setAppMounted] = useState(false)
@@ -43,6 +44,7 @@ function AppRoutes() {
                 <Route path="/terms" element={<TermsPage />} />
                 <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="*" element={<NotFoundPage />} />
+                <Route path="/test" element={<LenInspiredGuestWorld />} />
               </Routes>
             </PageShell>
           </AppLayout>

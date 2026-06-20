@@ -130,30 +130,22 @@ export default function AboutPage() {
 
   return (
     <>
-      <div
-        ref={pageRef}
-        className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-      >
-        <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.5rem,5vw,5rem)]">
-          <section className="relative overflow-visible border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-12 pt-28 md:pb-14 md:pt-32">
+      <div ref={pageRef} className="page-shell">
+        <div className="page-container">
+          <section className="page-hero overflow-visible">
             <div ref={heroRef} className="relative z-10">
               <div className="grid grid-cols-1 gap-10 xl:grid-cols-12 xl:items-end">
                 <div className="xl:col-span-8">
-                  <div data-hero-item className="mb-6 flex items-center gap-4">
-                    <div className="theme-animate relative hidden md:block">
-                      <div className="h-px w-20 bg-[var(--color-accent)]" />
-                      <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+                  <div data-hero-item className="eyebrow mb-6">
+                    <div className="eyebrow-mark">
+                      <div className="eyebrow-line" />
+                      <div className="eyebrow-notch" />
                     </div>
 
-                    <span className="font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                      02 — Who We Are
-                    </span>
+                    <span className="eyebrow-text">02 — Who We Are</span>
                   </div>
 
-                  <h1
-                    data-hero-item
-                    className="m-0 max-w-[10ch] font-display text-[clamp(3.9rem,7.4vw,8rem)] uppercase leading-[0.84] tracking-[-0.025em] text-[var(--color-fg)]"
-                  >
+                  <h1 data-hero-item className="heading-page heading-page--hero max-w-[10ch] tracking-[-0.025em]">
                     Beyond The
                     <br />
                     <span className="text-[var(--color-accent)]">Frame</span>
@@ -162,44 +154,29 @@ export default function AboutPage() {
 
                 <div className="xl:col-span-4 xl:pb-2">
                   <div data-hero-item className="max-w-[24rem] xl:ml-auto">
-                    <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                      <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                        Studio
-                      </span>
-                      <span className="font-display text-[clamp(1.15rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[0.02em] text-[var(--color-accent)]">
-                        Since 2021
-                      </span>
+                    <div className="hero-stat">
+                      <span className="hero-stat-label">Studio</span>
+                      <span className="hero-stat-value hero-stat-value--loose">Since 2021</span>
                     </div>
 
-                    <p className="max-w-[24rem] font-sans text-[clamp(0.96rem,1vw,1rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                    <p className="body-copy body-copy--sm max-w-[24rem]">
                       Outframe builds digital systems where design, motion, and engineering move with the same intent.
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div
-                data-hero-item
-                className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
-              >
-                <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                  Design, motion, systems, engineering
-                </div>
-
-                <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
-                  Built for clarity, originality, and long-term use
-                </div>
-
-                <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
-                  A studio practice in motion
-                </div>
+              <div data-hero-item className="hero-meta">
+                <div className="hero-meta-item">Design, motion, systems, engineering</div>
+                <div className="hero-meta-item hero-meta-item--center">Built for clarity, originality, and long-term use</div>
+                <div className="hero-meta-item hero-meta-item--accent">A studio practice in motion</div>
               </div>
             </div>
           </section>
         </div>
 
-        <section className="border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] py-8">
-          <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)]">
+        <section className="border-fade-b py-8">
+          <div className="content-wrap--inset">
             <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4 md:gap-x-12">
               {stats.map((s, i) => (
                 <div
@@ -210,7 +187,7 @@ export default function AboutPage() {
                   <span className="font-display text-[clamp(2.4rem,4vw,4rem)] leading-none tracking-[-0.04em] text-[var(--color-accent)]">
                     {s.value}
                   </span>
-                  <span className="font-display text-[10px] uppercase tracking-[0.2em] text-[color:color-mix(in_srgb,var(--color-fg)_44%,transparent)]">
+                  <span className="label-muted tracking-[0.2em]">
                     {s.label}
                   </span>
                 </div>
@@ -219,16 +196,14 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <div className="mx-auto w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)]">
+        <div className="content-wrap--inset">
           <section className="grid grid-cols-1 gap-14 py-24 md:grid-cols-12 md:gap-12 lg:gap-20">
             <div
               ref={quoteRef}
               className="flex items-start md:col-span-5"
             >
               <div className="max-w-[20rem] border-l border-[var(--color-accent)] pl-5 md:pl-6">
-                <div className="mb-3 font-display text-[10px] font-black uppercase tracking-[0.24em] text-[var(--color-accent)]">
-                  Studio Note
-                </div>
+                <div className="label-kicker mb-3 tracking-[0.24em]">Studio Note</div>
                 <p className="m-0 font-display text-[clamp(1.6rem,2.6vw,2.8rem)] uppercase leading-[1] tracking-[-0.03em] text-[var(--color-fg)]">
                   We don’t ship templates.
                   <br />
@@ -243,7 +218,7 @@ export default function AboutPage() {
             >
               <div data-manifesto-item className="grid grid-cols-1 gap-5 py-6 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-3">
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                  <span className="label-kicker tracking-[0.22em]">
                     Code first
                   </span>
                 </div>
@@ -254,9 +229,9 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div data-manifesto-item className="grid grid-cols-1 gap-5 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] py-6 md:grid-cols-12 md:gap-8">
+              <div data-manifesto-item className="grid grid-cols-1 gap-5 border-fade-t py-6 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-3">
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                  <span className="label-kicker tracking-[0.22em]">
                     Design with structure
                   </span>
                 </div>
@@ -267,9 +242,9 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              <div data-manifesto-item className="grid grid-cols-1 gap-5 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] py-6 md:grid-cols-12 md:gap-8">
+              <div data-manifesto-item className="grid grid-cols-1 gap-5 border-fade-t py-6 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-3">
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                  <span className="label-kicker tracking-[0.22em]">
                     Built to evolve
                   </span>
                 </div>
@@ -284,31 +259,30 @@ export default function AboutPage() {
 
           <section className="grid grid-cols-1 gap-10 pb-24 md:grid-cols-12 md:items-end">
             <div className="relative md:col-span-8">
-              <div className="mb-4 flex items-center gap-4">
-                <div className="h-px w-20 bg-[var(--color-accent)]" />
-                <div className="absolute left-0 top-[8px] h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
-                <span className="font-display text-[10px] font-black uppercase tracking-[0.22em] text-[var(--color-accent)]">
+              <div className="eyebrow mb-4">
+                <div className="eyebrow-mark relative">
+                  <div className="eyebrow-line" />
+                  <div className="eyebrow-notch top-[8px]" />
+                </div>
+                <span className="label-kicker tracking-[0.22em]">
                   Beyond the frame, beyond the code
                 </span>
               </div>
 
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[color:color-mix(in_srgb,var(--color-fg)_6%,transparent)]">
-                <div
-                  ref={imageOverlayRef}
-                  className="pointer-events-none absolute inset-0 z-[3] bg-[var(--color-accent)] will-change-transform"
-                />
+              <div className="media-frame--plain relative w-full">
+                <div ref={imageOverlayRef} className="media-reveal z-[3]" />
                 <img
                   ref={imageRef}
                   src="/bird.jpg"
                   alt="Outframe studio visual"
-                  className="h-full w-full object-cover will-change-transform"
+                  className="media-fill"
                 />
               </div>
             </div>
 
             <div className="md:col-span-4 md:pl-6">
               <div className="pt-6">
-                <p className="m-0 max-w-[20rem] font-sans text-[clamp(0.96rem,1vw,1rem)] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_58%,transparent)]">
+                <p className="body-copy body-copy--sm m-0 max-w-[20rem]">
                   Every detail is shaped to carry brand meaning through layout, interaction, and performance.
                 </p>
 

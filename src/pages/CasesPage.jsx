@@ -168,32 +168,21 @@ export default function CasesPage() {
 
   return (
     <>
-    <div
-      ref={pageRef}
-      className="theme-animate min-h-screen bg-[var(--color-bg)] text-[var(--color-fg)]"
-    >
-      <div className="mx-auto w-full max-w-[1600px] px-[clamp(1.25rem,4vw,4rem)]">
-        <section
-          ref={heroRef}
-          className="theme-animate relative overflow-visible border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] bg-[var(--color-bg)] pb-10 pt-24 text-[var(--color-fg)] md:pb-12 md:pt-28"
-        >
+    <div ref={pageRef} className="page-shell">
+      <div className="page-container px-[clamp(1.25rem,4vw,4rem)]">
+        <section ref={heroRef} className="page-hero--compact overflow-visible">
           <div className="relative z-10 grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-end">
             <div className="xl:col-span-8">
-              <div data-hero-item className="mb-5 flex items-center gap-4">
-                <div className="relative hidden md:block">
-                  <div className="h-px w-16 bg-[var(--color-accent)]" />
-                  <div className="absolute left-0  h-[10px] w-12 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+              <div data-hero-item className="eyebrow mb-5">
+                <div className="eyebrow-mark">
+                  <div className="eyebrow-line eyebrow-line--sm" />
+                  <div className="eyebrow-notch eyebrow-notch--compact" />
                 </div>
 
-                <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                  04 — Selected Work
-                </span>
+                <span className="eyebrow-text">04 — Selected Work</span>
               </div>
 
-              <h1
-                data-hero-item
-                className="theme-animate m-0 max-w-[10ch] font-display text-[clamp(4rem,7.5vw,8.2rem)] uppercase leading-[0.82] tracking-[-0.025em]"
-              >
+              <h1 data-hero-item className="heading-page heading-page--cases m-0">
                 Cases
                 <br />
                 <span className="text-[var(--color-accent)]">Archive</span>
@@ -205,16 +194,14 @@ export default function CasesPage() {
                 data-hero-item
                 className="theme-animate max-w-[22rem] xl:ml-auto"
               >
-                <div className="mb-4 flex items-center justify-between gap-4 border-b border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pb-4">
-                  <span className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-                    Projects
-                  </span>
-                  <span className="font-display text-[clamp(1.2rem,2vw,1.7rem)] font-black uppercase leading-none tracking-[-0.04em] text-[var(--color-accent)]">
+                <div className="hero-stat">
+                  <span className="hero-stat-label">Projects</span>
+                  <span className="hero-stat-value text-[clamp(1.2rem,2vw,1.7rem)]">
                     {String(projects.length).padStart(2, '0')}
                   </span>
                 </div>
 
-                <p className="font-sans text-[0.96rem] font-medium leading-[1.9] tracking-[0.03em] text-[color:color-mix(in_srgb,var(--color-fg)_56%,transparent)]">
+                <p className="body-copy body-copy--fixed">
                   A selected archive of digital products, visual systems, and immersive
                   interfaces presented as a continuous browsing field.
                 </p>
@@ -222,21 +209,10 @@ export default function CasesPage() {
             </div>
           </div>
 
-          <div
-            data-hero-item
-            className="theme-animate mt-10 grid grid-cols-1 gap-4 border-t border-[color:color-mix(in_srgb,var(--color-fg)_8%,transparent)] pt-5 md:grid-cols-3"
-          >
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
-              Interactive archive of selected studies
-            </div>
-
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)] md:text-center">
-              Categories · Web · App · Motion · 3D
-            </div>
-
-            <div className="font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)] md:text-right">
-              Scroll Horizontally Through Work
-            </div>
+          <div data-hero-item className="hero-meta">
+            <div className="hero-meta-item">Interactive archive of selected studies</div>
+            <div className="hero-meta-item hero-meta-item--center">Categories · Web · App · Motion · 3D</div>
+            <div className="hero-meta-item hero-meta-item--accent">Scroll Horizontally Through Work</div>
           </div>
         </section>
       </div>
@@ -262,11 +238,11 @@ export default function CasesPage() {
                 <div className="relative grid h-full grid-cols-12 px-[clamp(1.5rem,4vw,4rem)] py-[clamp(1.5rem,4vw,3rem)]">
                   <div className="theme-animate relative z-20 col-span-3 flex flex-col justify-between pt-2">
                     <div>
-                      <div className="theme-animate mb-4 font-display text-[10px] font-black uppercase tracking-[0.2em] text-[var(--color-accent)]">
+                      <div className="label-kicker mb-4 tracking-[0.2em]">
                         {project.label}
                       </div>
 
-                      <div className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_48%,transparent)]">
+                      <div className="label-muted tracking-[0.18em]">
                         {project.year}
                       </div>
 
@@ -309,7 +285,7 @@ export default function CasesPage() {
                   </div>
 
                   <div className="theme-animate relative z-20 col-span-3 flex flex-col justify-end pb-[8vh]">
-                    <div className="theme-animate mb-3 font-display text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent)]">
+                    <div className="label-kicker mb-3 tracking-[0.18em]">
                       Case Study
                     </div>
 
@@ -334,7 +310,7 @@ export default function CasesPage() {
 
 
       {/* MOBILE VIEW */}
-      <div className="mx-auto block w-full max-w-7xl px-[clamp(1.5rem,6vw,6rem)] lg:hidden">
+      <div className="content-wrap--inset block lg:hidden">
         <section className="theme-animate bg-[var(--color-bg)] pb-20 pt-8 text-[var(--color-fg)]">
           <div className="grid grid-cols-1 gap-10">
             {projects.map((project) => (

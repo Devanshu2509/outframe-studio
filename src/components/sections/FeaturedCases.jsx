@@ -175,29 +175,20 @@ export default function FeaturedCases() {
   }, [])
 
   return (
-    <section
-      ref={sectionRef}
-      id="cases-preview"
-      className="theme-animate relative w-full overflow-hidden bg-[var(--color-bg)] px-[clamp(1.5rem,6vw,6rem)] py-[clamp(5rem,9vw,8rem)] text-[var(--color-fg)]"
-    >
-      <div className="mx-auto w-full max-w-7xl">
+    <section ref={sectionRef} id="cases-preview" className="section-shell section-shell--comfortable">
+      <div className="content-wrap">
         <div className="mb-16 flex flex-wrap items-end justify-between gap-8">
           <div>
-            <div className="mb-5 flex items-center gap-4">
-              <div className="theme-animate relative hidden md:block">
-                <div className="h-px w-20 bg-[var(--color-accent)]" />
-                <div className="absolute left-0  h-[10px] w-14 bg-[var(--color-accent)] [clip-path:polygon(0_-1px,100%_-1px,calc(100%_-_10px)_100%,10px_100%)]" />
+            <div className="eyebrow mb-5">
+              <div className="eyebrow-mark">
+                <div className="eyebrow-line" />
+                <div className="eyebrow-notch" />
               </div>
 
-              <span className="theme-animate font-display text-[10px] font-black uppercase tracking-[0.28em] text-[var(--color-accent)]">
-                02 — Featured Cases
-              </span>
+              <span className="eyebrow-text">02 — Featured Cases</span>
             </div>
 
-            <h2
-              ref={titleRef}
-              className="theme-animate m-0 font-display text-[clamp(3rem,5vw,5.5rem)] uppercase leading-[0.94] tracking-[-0.04em] text-[var(--color-fg)]"
-            >
+            <h2 ref={titleRef} className="heading-section heading-section--cases">
               Selected
               <br />
               Work
@@ -206,7 +197,7 @@ export default function FeaturedCases() {
 
           <p
             ref={subtitleRef}
-            className="theme-animate max-w-[26rem] font-sans text-[clamp(0.92rem,1.02vw,1rem)] font-medium uppercase leading-[1.8] tracking-[0.12em] text-[color:color-mix(in_srgb,var(--color-fg)_50%,transparent)]"
+            className="body-lead max-w-[26rem] tracking-[0.12em] text-[color:color-mix(in_srgb,var(--color-fg)_50%,transparent)]"
           >
             A tighter edit of projects shaped through code, restraint, and visual precision.
           </p>
@@ -237,10 +228,10 @@ export default function FeaturedCases() {
               >
                 <article className="relative">
                   <div className="mb-5 flex items-center justify-between gap-4">
-                    <span className="font-display text-[10px] font-black uppercase tracking-[0.24em] text-[var(--color-accent)]">
+                    <span className="label-muted tracking-[0.24em] text-[var(--color-accent)]">
                       {item.id}
                     </span>
-                    <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+                    <span className="label-muted tracking-[0.18em]">
                       {item.year}
                     </span>
                   </div>
@@ -253,14 +244,11 @@ export default function FeaturedCases() {
                       data-case-image
                       src={item.image}
                       alt={item.title}
-                      className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                      className="media-cover"
                       loading="lazy"
                     />
 
-                    <div
-                      data-case-overlay
-                      className="pointer-events-none absolute inset-0 z-10 bg-[var(--color-accent)] will-change-transform"
-                    />
+                    <div data-case-overlay className="media-reveal z-10" />
 
                     <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.18),rgba(0,0,0,0.04)_42%,transparent)]" />
 
@@ -269,8 +257,8 @@ export default function FeaturedCases() {
 
                   <div data-case-content className="pt-5">
                     <div className="mb-2 flex items-center gap-3">
-                      <div className="relative h-[10px] w-8 bg-[var(--color-accent)] [clip-path:polygon(0_0,100%_0,calc(100%_-_8px)_100%,0_100%)]" />
-                      <span className="font-display text-[10px] font-bold uppercase tracking-[0.18em] text-[color:color-mix(in_srgb,var(--color-fg)_42%,transparent)]">
+                      <div className="eyebrow-notch--category" />
+                      <span className="label-muted tracking-[0.18em]">
                         {item.category}
                       </span>
                     </div>

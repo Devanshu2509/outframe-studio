@@ -196,9 +196,9 @@ export default function Hero() {
 
           <div className="mt-3 flex items-center gap-[clamp(1.4rem,2.2vw,1.95rem)]">
             <div className="relative inline-flex items-center overflow-hidden">
-              <div 
+              <div
                 ref={headingOverlayRef}
-                className="pointer-events-none absolute inset-0 z-[3] bg-[var(--color-accent)] will-change-transform"
+                className="reveal-overlay z-[3]"
               />
               <h1 
                 ref={headingGroupRef}
@@ -221,7 +221,7 @@ export default function Hero() {
             >
               <div
                 ref={overlayRef}
-                className="pointer-events-none absolute inset-y-0 left-0 z-[3] bg-[var(--color-accent)] will-change-transform"
+                className="reveal-overlay inset-y-0 left-0 right-auto z-[3]"
               />
 
               <div ref={textGroupRef} className="relative z-[2] flex items-center gap-3 overflow-visible will-change-opacity">
