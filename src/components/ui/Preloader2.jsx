@@ -6,7 +6,6 @@ const ASSETS_TO_PRELOAD = [
   '/vertex.jpg',
   '/koan.jpg',
   '/forma.jpg',
-  '/footer.webp',
   '/echo.jpg',
   '/nova.jpg'
 ]

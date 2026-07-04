@@ -107,16 +107,7 @@ export default function Footer() {
       ref={footerRef}
       className="theme-animate relative flex min-h-[100svh] w-[calc(100%+126px)] ml-[-126px] max-[900px]:w-full max-[900px]:ml-0 flex-col justify-between overflow-hidden bg-[var(--color-bg)] text-[var(--color-fg)] pt-24 pb-4 transition-colors duration-700"
     >
-      {/* BACKGROUND IMAGE & GRADIENTS */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <img 
-          src="/footer.webp"
-          alt="City wireframe background" 
-          className="h-full w-full object-cover object-bottom opacity-30 dark:opacity-40 transition-all duration-700 dark:mix-blend-screen mix-blend-multiply dark:invert-0 invert"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[color-mix(in_srgb,var(--color-accent)_8%,transparent)] to-[color-mix(in_srgb,var(--color-accent)_20%,transparent)] dark:via-[#3a0000]/40 dark:to-[#990000]/80 transition-all duration-700" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--color-bg)_100%)] opacity-80 transition-all duration-700" />
-      </div>
+
 
       {/* TOP CTA SECTION */}
       <div ref={ctaRef} className="relative z-10 flex flex-col items-center justify-start text-center pt-12 pl-[126px] pr-8 max-[900px]:pl-6 max-[900px]:pr-6 max-[900px]:pt-0">
