@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import Footer from '../components/sections/Footer'
@@ -45,18 +45,32 @@ export default function ContactPage() {
     return () => ctx.revert()
   }, [])
 
+  const timersRef = useRef([])
+
+  useEffect(() => {
+    const timers = timersRef.current
+    return () => timers.forEach(clearTimeout)
+  }, [])
+
   const handleSubmit = (e) => {
     e.preventDefault()
+    if (formState === 'submitting') return
+
+    const form = e.currentTarget
     setFormState('submitting')
 
-    setTimeout(() => {
-      setFormState('success')
-      e.target.reset()
-
+    timersRef.current.push(
       setTimeout(() => {
-        setFormState('idle')
-      }, 4000)
-    }, 1500)
+        setFormState('success')
+        form.reset()
+
+        timersRef.current.push(
+          setTimeout(() => {
+            setFormState('idle')
+          }, 4000)
+        )
+      }, 1500)
+    )
   }
 
   return (

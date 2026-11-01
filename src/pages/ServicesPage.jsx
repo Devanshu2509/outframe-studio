@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
 import { usePageTransition } from '../components/transitions/PageTransitionProvider'
-import CtaButton from '../components/ui/CtaButton'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Footer from '../components/sections/Footer'
@@ -128,20 +127,8 @@ export default function ServicesPage() {
 
   const { isTransitioning } = usePageTransition()
 
-  cardsRef.current = []
-  mediaRef.current = []
-
- useLayoutEffect(() => {
+  useLayoutEffect(() => {
     const page = pageRef.current
-    const cards = cardsRef.current.filter(Boolean)
-    if (window.innerWidth < 900) {
-      gsap.set(cards, { clearProps: 'all' })
-    } else {
-      cards.forEach((card, i) => {
-        gsap.set(card, { yPercent: i === 0 ? 0 : 100, zIndex: i })
-      })
-    }
-
     const heroItems = heroRef.current?.querySelectorAll('[data-hero-item]')
     if (!heroItems?.length) return
 
@@ -164,16 +151,23 @@ export default function ServicesPage() {
   }, [])
 
   useLayoutEffect(() => {
-    if (isTransitioning || window.innerWidth < 900) return
+    if (isTransitioning) return
 
     const page = pageRef.current
     const stack = stackRef.current
     const cards = cardsRef.current.filter(Boolean)
-    const mediaItems = mediaRef.current.filter(Boolean)
+    const mediaItems = mediaRef.current
 
     if (!page || !stack || !cards.length) return
 
-    const ctx = gsap.context(() => {
+    // Desktop-only stacked cards; matchMedia reverts the inline transforms when the viewport drops below 900px
+    const mm = gsap.matchMedia()
+
+    mm.add('(min-width: 900px)', () => {
+      cards.forEach((card, i) => {
+        gsap.set(card, { yPercent: i === 0 ? 0 : 100, zIndex: i })
+      })
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: stack,
@@ -221,7 +215,7 @@ export default function ServicesPage() {
       })
     }, page)
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [isTransitioning])
 
   return (

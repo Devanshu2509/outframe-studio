@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CtaButton from '../ui/CtaButton'
@@ -109,7 +109,6 @@ export default function Services() {
                 loop
                 playsInline
                 preload="metadata"
-                poster="/images/digital-systems-poster.jpg"
               >
                 <source src="/vid.mp4" type="video/mp4" />
               </video>

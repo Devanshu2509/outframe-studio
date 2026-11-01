@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import gsap from 'gsap'
 
 const ASSETS_TO_PRELOAD = [
@@ -45,6 +45,7 @@ export default function Preloader2({ onExitStart, onComplete }) {
 
   useEffect(() => {
     document.body.style.overflow = 'hidden'
+    const progress = progressProxy.current
 
     let progressTimeout = null
     let fallbackTimer = null
@@ -205,6 +206,7 @@ export default function Preloader2({ onExitStart, onComplete }) {
       isCleanedUp = true
       clearTimeout(progressTimeout)
       clearTimeout(fallbackTimer)
+      gsap.killTweensOf(progress)
       ctx.revert()
       document.body.style.overflow = ''
     }

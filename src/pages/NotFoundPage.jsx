@@ -73,8 +73,8 @@ export default function NotFoundPage() {
       <style>{`
         .not-found-glitch {
           text-shadow:
-            0 0 18px color-mix(in_srgb, var(--color-fg) 10%, transparent),
-            0 0 40px color-mix(in_srgb, var(--color-accent) 8%, transparent);
+            0 0 18px color-mix(in srgb, var(--color-fg) 10%, transparent),
+            0 0 40px color-mix(in srgb, var(--color-accent) 8%, transparent);
         }
 
         .not-found-glitch::before,
@@ -87,13 +87,13 @@ export default function NotFoundPage() {
         }
 
         .not-found-glitch::before {
-          color: color-mix(in_srgb, var(--color-accent) 82%, var(--color-fg));
+          color: color-mix(in srgb, var(--color-accent) 82%, var(--color-fg));
           transform: translate3d(0, 0, 0);
           animation: outframe-glitch-1 3.6s infinite steps(1, end);
         }
 
         .not-found-glitch::after {
-          color: color-mix(in_srgb, var(--color-fg) 88%, var(--color-accent));
+          color: color-mix(in srgb, var(--color-fg) 88%, var(--color-accent));
           transform: translate3d(0, 0, 0);
           animation: outframe-glitch-2 4.2s infinite steps(1, end);
         }

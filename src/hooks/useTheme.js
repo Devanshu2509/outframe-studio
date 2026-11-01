@@ -6,9 +6,13 @@ const THEME_STORAGE_KEY = 'outframe-theme'
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
 
-  const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
-  if (savedTheme === 'dark' || savedTheme === 'light') {
-    return savedTheme
+  try {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY)
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      return savedTheme
+    }
+  } catch {
+    // Storage can be unavailable (privacy mode, blocked cookies)
   }
 
   return 'light'
@@ -20,7 +24,11 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
-    window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme)
+    } catch {
+      // Ignore — theme just won't persist
+    }
   }, [theme])
 
   useEffect(() => {

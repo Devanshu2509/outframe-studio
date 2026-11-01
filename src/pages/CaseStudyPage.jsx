@@ -101,11 +101,12 @@ export default function CaseStudyPage() {
             page.querySelectorAll('[data-frame-content]'),
             page.querySelectorAll('[data-frame-image-wrap]'),
             page.querySelectorAll('[data-frame-image]'),
-            page.querySelectorAll('[data-frame-overlay]'),
-            page.querySelectorAll('[data-frame-count]'),
           ],
           { clearProps: 'all', opacity: 1 }
         )
+        // Overlays are never animated away here, so hide them instead of leaving images covered
+        gsap.set(page.querySelectorAll('[data-frame-overlay]'), { autoAlpha: 0 })
+        gsap.set(page.querySelectorAll('[data-frame-count]'), { opacity: 0.1 })
       })
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -386,7 +387,7 @@ export default function CaseStudyPage() {
 
             <div className="xl:col-span-9 xl:py-12">
               <div className="grid grid-cols-1 gap-20 md:gap-24">
-                {frames.map((frame, index) => (
+                {frames.map((frame) => (
                   <article
                     key={frame.id}
                     data-frame

@@ -66,16 +66,39 @@ export default function Hero() {
     if (!container || !textGroup || !textSpan || !overlay || !measure) return
 
     const plusEl = textGroup.querySelector('div')
-    const plusWidth = plusEl ? plusEl.getBoundingClientRect().width : 0
     const CONTAINER_PADDING = 48
     const GAP = 12
 
-    const widths = words.map((wordObj) => {
-      measure.textContent = wordObj.text
-      const wordWidth = measure.getBoundingClientRect().width
-      const exactWidth = CONTAINER_PADDING + plusWidth + GAP + (wordWidth * wordObj.scale)
-      return Math.ceil(exactWidth) + 4
+    const measureWidths = () => {
+      const plusWidth = plusEl ? plusEl.getBoundingClientRect().width : 0
+      return words.map((wordObj) => {
+        measure.textContent = wordObj.text
+        const wordWidth = measure.getBoundingClientRect().width
+        const exactWidth = CONTAINER_PADDING + plusWidth + GAP + (wordWidth * wordObj.scale)
+        return Math.ceil(exactWidth) + 4
+      })
+    }
+
+    let widths = measureWidths()
+    let currentIndex = 0
+
+    // Widths depend on the web font and on viewport-based font sizes, so re-measure when either changes
+    const remeasure = () => {
+      widths = measureWidths()
+      gsap.set([container, overlay], { width: widths[currentIndex] })
+    }
+
+    let resizeFrame
+    const handleResize = () => {
+      cancelAnimationFrame(resizeFrame)
+      resizeFrame = requestAnimationFrame(remeasure)
+    }
+
+    let disposed = false
+    document.fonts?.ready.then(() => {
+      if (!disposed) remeasure()
     })
+    window.addEventListener('resize', handleResize)
 
     gsap.set(container, { width: widths[0] })
     gsap.set(overlay, { width: widths[0], scaleX: 0, transformOrigin: 'left center' })
@@ -111,7 +134,6 @@ export default function Hero() {
 
     words.forEach((currentWordObj, index) => {
       const nextIndex = (index + 1) % words.length
-      const nextWidth = widths[nextIndex]
       const nextWord = words[nextIndex].text
       const nextScale = words[nextIndex].scale
 
@@ -119,7 +141,8 @@ export default function Hero() {
         .to({}, { duration: 2.2 })
         .to(textGroup, { opacity: 0, duration: 0.2, ease: 'power2.out' })
         .add(() => {
-          gsap.set([container, overlay], { width: nextWidth })
+          currentIndex = nextIndex
+          gsap.set([container, overlay], { width: widths[nextIndex] })
           textSpan.textContent = nextWord
           gsap.set(textSpan, { scale: nextScale })
         })
@@ -161,6 +184,9 @@ export default function Hero() {
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
+      disposed = true
+      cancelAnimationFrame(resizeFrame)
+      window.removeEventListener('resize', handleResize)
       introTl.kill()
       masterTl.kill()
       wheelTl?.kill()
@@ -177,8 +203,8 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 z-0 opacity-40 dark:opacity-20"
         style={{
           backgroundImage: `
-            linear-gradient(to right, color-mix(in_srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px),
-            linear-gradient(to bottom, color-mix(in_srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px)
+            linear-gradient(to right, color-mix(in srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px),
+            linear-gradient(to bottom, color-mix(in srgb, var(--color-fg) 6%, transparent) 1px, transparent 1px)
           `,
           backgroundSize: '40px 40px',
         }}

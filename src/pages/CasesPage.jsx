@@ -17,7 +17,6 @@ export default function CasesPage() {
   const trackRef = useRef(null)
   const panelRefs = useRef([])
 
-  panelRefs.current = []
 
   useLayoutEffect(() => {
     const page = pageRef.current

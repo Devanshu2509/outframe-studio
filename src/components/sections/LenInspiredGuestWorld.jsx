@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 
 const AVATAR_GIFS = {
@@ -41,7 +41,6 @@ const GRAVITY = 0.22;
 const FLOOR_OFFSET = 44;
 const AVATAR_SIZE = 40;
 const PET_WIDTH = 32;
-const PET_HEIGHT = 32;
 const TITLE_PLATFORM_OFFSET = 4;
 const WALK_SPEED = 0.55;
 
@@ -143,6 +142,7 @@ export default function LenInspiredGuestWorld() {
   const modalRef = useRef(null);
   const rafRef = useRef(null);
   const popupIntervalRef = useRef(null);
+  const popupRef = useRef(null);
 
   const dragRef = useRef({
     activeId: null,
@@ -170,6 +170,8 @@ export default function LenInspiredGuestWorld() {
       anim: "walk",
     }))
   );
+
+  const visitorsRef = useRef(visitors);
 
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
@@ -296,9 +298,15 @@ export default function LenInspiredGuestWorld() {
     }
   }, [isModalOpen]);
 
+  // visitors changes every animation frame, so read it through a ref instead of
+  // re-creating the interval/listeners on each tick
+  useEffect(() => {
+    visitorsRef.current = visitors;
+  });
+
   useEffect(() => {
     const showRandomPopup = () => {
-      const valid = visitors.filter((v) => v.message?.trim());
+      const valid = visitorsRef.current.filter((v) => v.message?.trim());
       if (!valid.length) return;
 
       const randomVisitor = valid[Math.floor(Math.random() * valid.length)];
@@ -307,33 +315,31 @@ export default function LenInspiredGuestWorld() {
         id: randomVisitor.id,
         text: randomVisitor.message,
       });
-
-      gsap.fromTo(
-        ".guest-popup",
-        { opacity: 0, y: 18, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.45,
-          ease: "power3.out",
-          onComplete: () => {
-            gsap.to(".guest-popup", {
-              opacity: 0,
-              y: -10,
-              duration: 0.35,
-              delay: 2.4,
-              ease: "power2.in",
-              onComplete: () => setActivePopup(null),
-            });
-          },
-        }
-      );
     };
 
     popupIntervalRef.current = setInterval(showRandomPopup, 3800);
     return () => clearInterval(popupIntervalRef.current);
-  }, [visitors]);
+  }, []);
+
+  useEffect(() => {
+    const popup = popupRef.current;
+    if (!activePopup || !popup) return;
+
+    const tl = gsap.timeline({ onComplete: () => setActivePopup(null) });
+    tl.fromTo(
+      popup,
+      { opacity: 0, y: 18, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }
+    ).to(popup, {
+      opacity: 0,
+      y: -10,
+      duration: 0.35,
+      delay: 2.4,
+      ease: "power2.in",
+    });
+
+    return () => tl.kill();
+  }, [activePopup]);
 
   const handlePointerDown = (e, visitorId) => {
     const worldRect = worldRef.current?.getBoundingClientRect();
@@ -437,7 +443,7 @@ export default function LenInspiredGuestWorld() {
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
     };
-  }, [visitors]);
+  }, []);
 
   useEffect(() => {
     const tick = () => {
@@ -531,7 +537,7 @@ export default function LenInspiredGuestWorld() {
   );
 
   return (
-    <section className="h-screen w-full bg-[#070b1a] text-white ">
+    <section className="relative h-screen w-full overflow-hidden bg-[#070b1a] text-white">
       <div className="absolute inset-0 opacity-70">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.05),transparent_32%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.03),transparent_30%,transparent_75%,rgba(255,255,255,0.02))]" />
@@ -581,7 +587,7 @@ export default function LenInspiredGuestWorld() {
         </div>
 
         {activePopup && (
-          <div className="guest-popup absolute left-1/2 top-[57%] z-40 w-[min(88vw,360px)] -translate-x-1/2 rounded-xl border border-white/10 bg-white px-4 py-3 text-center text-sm font-medium text-[#101114] shadow-2xl">
+          <div ref={popupRef} className="guest-popup absolute left-1/2 top-[57%] z-40 w-[min(88vw,360px)] -translate-x-1/2 rounded-xl border border-white/10 bg-white px-4 py-3 text-center text-sm font-medium text-[#101114] shadow-2xl">
             {activePopup.text}
           </div>
         )}

@@ -60,12 +60,14 @@ export function PageTransitionProvider({ children }) {
 
     gsap.set(overlay, { autoAlpha: 1, pointerEvents: 'auto', xPercent: -101 })
 
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       const tl = gsap.timeline({
         onComplete: () => {
           activeTimelineRef.current = null
           resolve()
         },
+        // Killed mid-cover (e.g. browser back/forward) — reject so transitionTo resets its state
+        onInterrupt: () => reject(new Error('Cover transition interrupted')),
       })
 
       activeTimelineRef.current = tl

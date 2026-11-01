@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CtaButton from '../ui/CtaButton'
@@ -105,7 +105,7 @@ export default function About() {
             OUTFRAME IS A BRAND FOCUSED ON CREATING UNIQUE WEB SOLUTIONS – FROM WEBSITES TO COMPLETE SYSTEMS – DESIGNED TO TAKE YOUR BUSINESS TO A NEW DIGITAL LEVEL. EACH PROJECT IS CUSTOM-MADE, WITH STRATEGIC CODE AND DESIGN ALIGNED WITH YOUR BRAND'S IDENTITY. HERE, EVERY DETAIL IS THOUGHT OUT TO GO BEYOND THE FRAME, BEYOND THE CODE.
           </p>
 
-          <CtaButton href="#contact" className="mt-2">
+          <CtaButton to="/contact" className="mt-2">
             Contact Us
           </CtaButton>
         </div>

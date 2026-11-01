@@ -1,5 +1,6 @@
 import { useId, useRef, useLayoutEffect, useState, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useLenis } from 'lenis/react'
 import { useTheme } from '../../hooks/useTheme'
 import TransitionLink from '../transitions/TransitionLink'
 import gsap from 'gsap'
@@ -89,26 +90,49 @@ export default function AppLayout({ children }) {
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
-  
+  const lenis = useLenis()
+
   const sidebarRef = useRef(null)
 
-  // Disable body scroll when mobile menu is open
+  // Disable scroll when mobile menu is open (Lenis ignores body overflow, so stop it too)
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    if (!menuOpen) return
+
+    document.body.style.overflow = 'hidden'
+    lenis?.stop()
+
     return () => {
       document.body.style.overflow = ''
+      lenis?.start()
+    }
+  }, [menuOpen, lenis])
+
+  // Close the mobile menu on Escape or when the viewport grows into the desktop layout
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const desktopQuery = window.matchMedia('(min-width: 900px)')
+    const close = () => setMenuOpen(false)
+    const handleKey = (e) => {
+      if (e.key === 'Escape') close()
+    }
+    const handleQuery = (e) => {
+      if (e.matches) close()
+    }
+
+    window.addEventListener('keydown', handleKey)
+    desktopQuery.addEventListener('change', handleQuery)
+    return () => {
+      window.removeEventListener('keydown', handleKey)
+      desktopQuery.removeEventListener('change', handleQuery)
     }
   }, [menuOpen])
 
   useLayoutEffect(() => {
-    // Skip GSAP timeline layout for mobile sidebar
-    if (window.innerWidth < 900) return
+    // Desktop sidebar only — matchMedia also runs it if the viewport is resized up later
+    const mm = gsap.matchMedia()
 
-    const ctx = gsap.context(() => {
+    mm.add('(min-width: 900px)', () => {
       const tl = gsap.timeline({ delay: 0.2 })
 
       const logoEl = sidebarRef.current?.querySelector('.brand-logo')
@@ -164,12 +188,12 @@ export default function AppLayout({ children }) {
       tl.to(
         '.sidebar-frame',
         { opacity: 0, duration: 0.6, ease: 'power2.inOut' },
-        "-=0.5" 
+        "-=0.5"
       )
-      
+
     }, sidebarRef)
 
-    return () => ctx.revert()
+    return () => mm.revert()
   }, [])
 
   return (
@@ -208,9 +232,9 @@ export default function AppLayout({ children }) {
                   style={{
                     width: isActive ? '5px' : '3px',
                     height: isActive ? '5px' : '3px',
-                    background: isActive ? 'var(--color-accent)' : 'color-mix(in_srgb, var(--color-fg) 24%, transparent)',
+                    background: isActive ? 'var(--color-accent)' : 'color-mix(in srgb, var(--color-fg) 24%, transparent)',
                     boxShadow: isActive
-                      ? '0 0 0 2px color-mix(in_srgb, var(--color-accent) 30%, transparent), 0 0 8px var(--color-accent)'
+                      ? '0 0 0 2px color-mix(in srgb, var(--color-accent) 30%, transparent), 0 0 8px var(--color-accent)'
                       : 'none',
                   }}
                 />
@@ -281,8 +305,9 @@ export default function AppLayout({ children }) {
           {/* Hamburger Menu Button */}
           <button
             className="theme-animate grid h-[46px] w-[46px] cursor-pointer place-items-center text-[var(--color-fg)]"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen((open) => !open)}
             aria-label="Toggle navigation menu"
+            aria-expanded={menuOpen}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <line 
@@ -314,7 +339,8 @@ export default function AppLayout({ children }) {
       </header>
 
       {/* MOBILE FULLSCREEN MENU OVERLAY */}
-      <div 
+      <div
+        inert={!menuOpen}
         className="theme-animate fixed inset-0 z-50 flex flex-col justify-between bg-[var(--color-bg)] text-[var(--color-fg)] px-8 pb-12 pt-28 transition-colors duration-700 min-[900px]:hidden"
         style={{
           transform: menuOpen ? 'translateY(0)' : 'translateY(-100%)',

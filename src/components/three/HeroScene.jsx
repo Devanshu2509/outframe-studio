@@ -1,17 +1,5 @@
 import { useRef, useEffect, useState } from 'react'
 
-// ─── Shape constants & Random Phase/Frequency arrays ─────────────────────────
-// We tile the original 14 peaks to N = 56 to preserve the peak density on the 360-degree circle
-const BASE_TOOTH_AMPS = [2, 5, 3, 8, 5, 11, 7, 10, 5, 8, 3, 5, 2, 4]
-const N = 56
-const TOOTH_AMPS = Array.from({ length: N }, (_, i) => BASE_TOOTH_AMPS[i % BASE_TOOTH_AMPS.length])
-
-const _r        = () => Math.random()
-const peakPhase = Array.from({ length: N },     _r).map(v => v * Math.PI * 2)
-const peakFreq  = Array.from({ length: N },     _r).map(v => 0.28 + v * 0.32)
-const valPhase  = Array.from({ length: N + 1 }, _r).map(v => v * Math.PI * 2)
-const valFreq   = Array.from({ length: N + 1 }, _r).map(v => 0.20 + v * 0.20)
-
 // ── Rotation pivot — the top-right corner of the viewport ──────────────────
 // All path points rotate around this fixed anchor so the corner stays filled.
 const PIVOT = [103, -2]

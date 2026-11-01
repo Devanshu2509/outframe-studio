@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CtaButton from '../ui/CtaButton'
@@ -113,7 +113,7 @@ export default function Footer() {
       <div ref={ctaRef} className="relative z-10 flex flex-col items-center justify-start text-center pt-12 pl-[126px] pr-8 max-[900px]:pl-6 max-[900px]:pr-6 max-[900px]:pt-0">
         <h2 
           className="font-display text-[clamp(2.5rem,8vw,6.5rem)] leading-none tracking-tight uppercase"
-          style={{ textShadow: '0 0 40px color-mix(in_srgb, var(--color-fg) 20%, transparent)' }}
+          style={{ textShadow: '0 0 40px color-mix(in srgb, var(--color-fg) 20%, transparent)' }}
         >
           TAKE IT OUT OF THE FRAME
         </h2>
