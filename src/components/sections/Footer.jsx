@@ -7,6 +7,9 @@ import { usePageTransition } from '../transitions/PageTransitionProvider'
 
 gsap.registerPlugin(ScrollTrigger)
 
+// Settings to change the maker credit in the footer strip: your name and where it links
+const CREDIT = { name: 'Devanshu Sharma', href: 'https://devanshu.dev' }
+
 export default function Footer() {
   const footerRef = useRef(null)
   const ctaRef = useRef(null)
@@ -191,7 +194,7 @@ export default function Footer() {
         </div>
 
         {/* legal strip */}
-        <div className="relative z-20 mt-4 flex items-center justify-between px-8 pl-[126px] max-[900px]:pl-8 text-[10px] font-mono uppercase tracking-widest text-[var(--color-fg)]/50">
+        <div className="relative z-20 mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-8 pl-[126px] max-[900px]:pl-8 text-[10px] font-mono uppercase tracking-widest text-[var(--color-fg)]/50">
           <div className="flex items-center gap-2">
             <div className="flex gap-1">
               {[...Array(12)].map((_, i) => (
@@ -200,6 +203,16 @@ export default function Footer() {
             </div>
             <span className="ml-2">Stop putting it off</span>
           </div>
+
+          <a
+            href={CREDIT.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-[color:color-mix(in_srgb,var(--color-bg)_82%,transparent)] px-3 py-1.5 text-[var(--color-fg)]/75 backdrop-blur-sm transition-colors hover:text-[var(--color-fg)]"
+          >
+            Made with <span className="text-[var(--color-accent)]" aria-label="love">♥</span> by{' '}
+            <span className="text-[var(--color-accent)]">{CREDIT.name}</span>
+          </a>
 
           <div className="flex gap-4">
             <TransitionLink to="/privacy" className="hover:text-[var(--color-fg)] transition-colors">Privacy</TransitionLink>
